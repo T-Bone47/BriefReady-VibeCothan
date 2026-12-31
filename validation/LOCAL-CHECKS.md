@@ -5,7 +5,8 @@
 - The workspace pass exercised keyboard action search, empty results, arrow navigation, opening a tab, the highlighter toggle, exact message text, all seven example choices and the visible mobile tour label. The layout uses self-hosted Inter and Lora and two generated illustrations. The bakery artwork is specific to the sample.
 
 - The TypeScript check and Vite production build completed.
-- All 122 Node tests passed, including 18 provider recovery tests. Simulated upstream 502 responses recover on the next valid response. Repeated failures stop after two attempts. Quota and credential errors skip retries.
+- All 123 Node tests passed, including 19 provider and response validation tests. Simulated upstream 502 responses recover on the next valid response. Repeated failures stop after two attempts. Quota and credential errors skip retries.
+- A live Gemini call rejected an overly complex response schema. The server now enforces the 40-item limit after generation. Local checks with the bakery request, a dated registration form and a relative three-week deadline returned HTTP 200.
 - Direct PDF downloads covered all seven samples on A4 and Letter and a longer two-page brief. Checks included the saved checklist state and exclusion of private proposals.
 - All 300 unique synthetic benchmark cases passed across 30 groups. The initial 300-case pass exposed two false approval rules for “only collect” replies. A later regression check distinguished content handoff from a user upload feature. These cases informed development and cannot establish real-world accuracy.
 - In an earlier run, three live Gemini reviews through the local endpoint returned HTTP 200 on the first attempt after setting an 11-second provider timeout. The bakery, registration and fixed-date messages produced the expected timing classifications. The earlier generic 502 did not preserve the underlying failure type.

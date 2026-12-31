@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reviewWithRecovery } from '../api/review';
+import { reviewWithRecovery, verify } from '../api/review';
 const text = 'Build a website. No checkout.';
 const good = JSON.stringify({
   items: [
     { topic: 'Features', quote: 'checkout' },
     { topic: 'Features', quote: 'Stripe' },
   ],
+});
+test('Server enforces the item limit independently of Gemini response formatting', () => {
+  const item = { topic: 'Deliverable', quote: 'website' };
+  assert.doesNotThrow(() => verify(text, { items: Array(40).fill(item) }));
+  assert.throws(() => verify(text, { items: Array(41).fill(item) }));
 });
 for (const failure of [502, 503, 504, 500, 408, 'malformed', 'schema', 'empty', 'network']) {
   test('Recover once from ' + failure, async () => {

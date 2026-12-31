@@ -2,6 +2,8 @@
 
 Review one client request, check what each claim is based on, ask up to three questions and produce a shareable brief.
 
+[Open BriefReady](https://briefready-scope-signal.vercel.app/) and choose **Play reply** on the bakery example. No sign-in or personal API key is required. The optional Gemini review only receives the message after you choose **Send message to Gemini**.
+
 ## Local development
 
 Use Node 22.12+ and npm. From this directory run:
