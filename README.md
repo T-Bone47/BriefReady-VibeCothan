@@ -1,8 +1,8 @@
-# BriefReady by Scope Signal
+# BriefReady by Vibe Cothan
 
 Review one client request, check what each claim is based on, ask up to three questions and produce a shareable brief.
 
-[Open BriefReady](https://briefready-scope-signal.vercel.app/) and choose **Play reply** on the bakery example. No sign-in or personal API key is required. The optional Gemini review only receives the message after you choose **Send message to Gemini**.
+[Open BriefReady](https://briefready-vibecothan.vercel.app/) and choose **Play reply** on the bakery example. No sign-in or personal API key is required. The optional Gemini review only receives the message after you choose **Send message to Gemini**.
 
 ## Local development
 
@@ -48,4 +48,11 @@ The browser uses English rules to match terms and preserve quotes. It can miss u
 
 ## Project history
 
-This two-person Scope Signal implementation follows the Round 1 concept. Asish previously worked on a separate Team Hunters prototype. The earlier project and its benchmarks are separate from this project. AI assistance supported implementation, layout and test preparation. Runtime AI review uses Google's Gemini API through the Google Gen AI SDK. Confirm event eligibility and build-window rules before submission.
+This two-person Vibe Cothan implementation follows the Round 1 concept. Asish previously worked on a separate Team Hunters prototype. The earlier project and its benchmarks are separate from this project. AI assistance supported implementation, layout and test preparation. Runtime AI review uses Google's Gemini API through the Google Gen AI SDK.
+
+
+## Next steps
+
+1. Test 20 independently labelled requests and three freelancer walkthroughs. Track unsupported claims, missed decisions and time to a usable reply.
+2. Add a side-by-side comparison of saved revisions so a freelancer can show which commitments changed after a client reply.
+3. Add a second language only after reviewers check its deadlines and negations against a separate set of examples.

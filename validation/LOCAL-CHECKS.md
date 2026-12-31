@@ -1,4 +1,4 @@
-# Scope Signal local checks
+# Vibe Cothan local checks
 
 ## What ran
 
