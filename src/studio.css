@@ -1,0 +1,480 @@
+.evidence-trace {
+  display: none;
+}
+@media screen and (min-width: 801px) {
+  svg.evidence-trace {
+    display: block;
+    position: fixed;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    z-index: 3;
+    overflow: visible;
+  }
+  .finding:before {
+    content: '';
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 10px;
+    border-top: 1px dashed #dce3ec;
+  }
+  .finding .topic,
+  .finding svg {
+    order: 2;
+  }
+  .finding span {
+    overflow-wrap: anywhere;
+  }
+  .finding:is([data-lit='true'], :hover, :focus-visible):before {
+    border-color: currentColor;
+    opacity: 0.5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .evidence-trace path {
+      stroke-dasharray: 1;
+      animation: draw-quote 180ms ease-out;
+    }
+    @keyframes draw-quote {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+  }
+}
+@media screen {
+  :root {
+    --drawing: #183d88;
+    --grid:
+      linear-gradient(90deg, #b0d2ff0f 1px, transparent 1px) center/23px 23px,
+      linear-gradient(#b0d2ff0f 1px, transparent 1px) center/23px 23px,
+      radial-gradient(ellipse at top left, #2954ac, #153879 82%);
+  }
+  .blueprint,
+  .reel {
+    background: var(--grid);
+    border-color: #20458c;
+    scrollbar-color: #a4c4f1 #20458c;
+    color: #f5f8ff;
+  }
+  .blueprint {
+    box-shadow:
+      0 4px 12px #16284e0a,
+      inset 0 0 28px #0d2e6c23;
+  }
+  .blueprint .panel-title {
+    border-color: #ffffff42;
+  }
+  .blueprint .panel-title h1,
+  .blueprint .panel-title h1 svg,
+  .blueprint .source,
+  .blueprint .sourcetools button,
+  .blueprint .jump {
+    color: #fffdf3;
+  }
+  .blueprint .source-actions button,
+  .filmControls .icon {
+    color: #f6f9ff;
+    background: #082b691f;
+    border: 1px solid #adcaff77;
+  }
+  .blueprint .source-actions .icon[aria-pressed='true'],
+  .blueprint .source-actions button:hover,
+  .filmControls .icon:hover {
+    background: #ecf4ff;
+    color: #1c3f8a;
+    border-color: #ecf4ff;
+  }
+  .blueprint .source mark {
+    background: var(--swatch);
+    box-shadow: none;
+    color: #112f4f;
+    padding: 0 0.055em 0.04em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .blueprint .source mark.Excluded {
+    --swatch: #eef5ff24;
+    color: #deeaff;
+    text-decoration-color: #e2efff;
+  }
+  .blueprint.unmarked .source mark:not(:hover):not(:focus-visible):not([data-active='true']) {
+    background: none;
+    color: inherit;
+  }
+  .blueprint .source mark:is([data-active='true'], :hover, :focus-visible) {
+    box-shadow:
+      0 0 0 2px #1a3d82,
+      0 0 0 4px #fff;
+  }
+  .blueprint :is(.source-actions, .sourcetools) button:focus-visible,
+  .blueprint .jump:focus-visible,
+  .filmControls button:focus-visible {
+    outline-color: #ffdf92;
+  }
+  .blueprint .inspector {
+    color: var(--ink);
+    background: white;
+  }
+  .blueprint .sourcetools button:hover,
+  .blueprint .jump:hover {
+    background: transparent;
+  }
+  .blueprint .meta {
+    border-color: #ffffff3d;
+    background: #0c28635e;
+  }
+  .blueprint .meta button,
+  .blueprint .meta button svg {
+    color: #f7f9ff;
+  }
+  .blueprint .meta button:hover {
+    background: transparent;
+    color: #ffdf92;
+  }
+  .blueprint .meta :focus-visible {
+    outline-color: #ffdf92;
+  }
+  .drawing {
+    margin: 0 calc(-1 * var(--pad));
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex: 1 0 auto;
+    container-type: inline-size;
+    padding: 22px 0 28px;
+  }
+  .drawing:before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: url(/countryside.webp) center bottom/100% auto no-repeat;
+    filter: grayscale(1) invert(1) contrast(1.25);
+    mix-blend-mode: screen;
+    opacity: 0.57;
+    pointer-events: none;
+    mask-image: linear-gradient(to top, #000 0%, transparent min(95%, 31cqw));
+  }
+  .bakery .drawing:before {
+    background-image: url(/bakery.webp);
+  }
+  .drawing + .meta {
+    margin-top: 0;
+  }
+  .proof {
+    position: relative;
+    width: min(84%, 510px);
+    filter: drop-shadow(0 3px 1px #071a4580) drop-shadow(0 12px 14px #061f4a77);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23%;
+    color: #183567;
+    transform: rotate(-3deg);
+    font-size: clamp(12px, 2.75cqw, 17px);
+    transition: transform 200ms ease-out;
+  }
+  .proof:focus-within {
+    transform: rotate(0);
+  }
+  .slip {
+    background: linear-gradient(165deg, #fffdf5, #fff4d7);
+    padding: 0.7em 0.75em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    border-radius: 6px 0 0 6px;
+    mask: radial-gradient(circle at right, transparent 1.6px, black 2.2px) right top/100% 8px repeat-y;
+    min-height: 7.75em;
+  }
+  .technical {
+    width: 33%;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: #214591;
+  }
+  .technical svg {
+    width: 64%;
+    height: auto;
+    stroke-width: 1.2;
+  }
+  .technical svg.pastry {
+    width: 100%;
+    height: auto;
+    stroke-width: 1.65;
+    overflow: visible;
+  }
+  .spec {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    gap: 0.42em;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .serial,
+  .screening .reel small {
+    color: #335387;
+    font:
+      bold max(10px, 0.68em)/1.1 'Courier New',
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+  }
+  .serial {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+  .serial i {
+    display: inline-block;
+    width: 1.65em;
+    height: 0.85em;
+    background: repeating-linear-gradient(-60deg, currentColor 0 1.6px, transparent 1.6px 4px);
+  }
+  .spec strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 650 1.34em/1.35 var(--serif);
+    letter-spacing: -0.04em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid #223c7150;
+  }
+  .spec strong:first-letter {
+    text-transform: uppercase;
+  }
+  .proof-date {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 550;
+    font-size: max(12px, 0.83em);
+  }
+  .proof-date svg {
+    display: inline-block;
+    vertical-align: -0.15em;
+    margin-right: 0.5em;
+    width: 1.08em;
+    height: 1.08em;
+  }
+  .proof .stub {
+    min-width: 0;
+    background: linear-gradient(135deg, #ffe597, #ffca56);
+    border: 0;
+    padding: 0;
+    color: #142e5c;
+    font-size: max(0.8em, 12px);
+    font-weight: 660;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6em;
+    border-radius: 0 6px 6px 0;
+    mask: radial-gradient(circle at left, transparent 1.6px, black 2.2px) left top/100% 8px repeat-y;
+  }
+  .stub svg {
+    width: 2.7em;
+    height: 2.7em;
+    background: #173774;
+    border-radius: 50%;
+    padding: 0.75em;
+    color: white;
+    transition: transform 180ms ease-out;
+  }
+  .stub:is(:hover, :focus-visible) svg {
+    transform: scale(1.1);
+  }
+  .proof .stub:focus-visible {
+    outline: 3px solid #102954;
+    outline-offset: -7px;
+  }
+  .proof .stub:hover {
+    background: #ffdc80;
+  }
+  @media (hover: hover) {
+    .proof:has(.stub:hover) {
+      transform: translateY(-3px) rotate(-1deg);
+    }
+  }
+  @container (max-width:475px) {
+    .proof {
+      width: 89%;
+    }
+    .slip {
+      padding: 0.6em;
+      gap: 0.45em;
+    }
+    .technical {
+      width: 29%;
+    }
+    .serial {
+      letter-spacing: 0.06em;
+    }
+    .spec strong {
+      font-size: 1.26em;
+    }
+    .proof .stub {
+      font-size: 11.5px;
+    }
+  }
+  @container (max-width:350px) {
+    .proof {
+      width: 92%;
+      grid-template-columns: minmax(0, 1fr) 25%;
+    }
+    .technical {
+      width: 22%;
+    }
+    .serial i {
+      display: none;
+    }
+    .spec strong {
+      font-size: 1.16em;
+    }
+  }
+  @media (max-width: 800px) {
+    .drawing {
+      padding-block: 15px 22px;
+    }
+    .blueprint .drawing + .meta {
+      border-radius: 0 0 12px 12px;
+    }
+  }
+  @media (max-width: 405px), (min-width: 801px) and (max-width: 925px) {
+    .original .panel-title h1 svg {
+      display: none;
+    }
+    .original .panel-title h1 {
+      font-size: 16px;
+    }
+    .original .source-actions {
+      gap: 4px;
+    }
+  }
+  @media (max-width: 352px) {
+    .original .panel-title h1 {
+      font-size: 14px;
+    }
+    .original .edit svg {
+      display: none;
+    }
+  }
+  .screening > p {
+    margin: 12px 0 20px;
+    color: var(--dim);
+  }
+  .reel {
+    padding: 22px;
+    border-radius: 14px;
+  }
+  .screening .reel small {
+    color: #e4ecff;
+    font-size: 12px;
+  }
+  .screening .reel blockquote {
+    background: none;
+    color: white;
+    padding: 0;
+    margin: 12px 0 18px;
+    border: 0;
+    font: 500 clamp(20px, 4.6vw, 26px)/1.55 var(--serif);
+    letter-spacing: -0.02em;
+  }
+  .reel mark {
+    background: #ffde87;
+    color: #162c50;
+    border-radius: 3px;
+    box-shadow: none;
+    padding: 0;
+    cursor: default;
+  }
+  .filmControls,
+  .filmControls > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .filmControls > div {
+    flex: 1;
+  }
+  .filmControls .icon {
+    flex: none;
+    min-height: 36px;
+    width: 36px;
+  }
+  .filmControls > div button {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    min-height: 36px;
+    background: none;
+    padding: 0;
+  }
+  .filmControls > div button:after {
+    content: '';
+    width: 100%;
+    border-radius: 4px;
+    background: #7997d4;
+    height: 5px;
+  }
+  .filmControls > div button.seen:after {
+    background: white;
+  }
+  .filmControls > div button[aria-current]:after,
+  .filmControls > div button:hover:after {
+    background: #ffd677;
+  }
+  .impact-frame {
+    margin: 22px 0;
+    min-height: 156px;
+  }
+  .impact-frame .line {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .impact-frame .line span {
+    color: var(--yes);
+    font-size: 14px;
+  }
+  .ticks {
+    display: flex;
+    gap: 5px;
+    margin: 12px 0 14px;
+  }
+  .ticks i {
+    flex: 1;
+    background: var(--line);
+    height: 6px;
+    border-radius: 2px;
+  }
+  .ticks .done {
+    background: var(--yes);
+  }
+  .frame-copy strong {
+    color: var(--yes);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .screening > .primary {
+    width: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame-copy,
+    .proof-date {
+      animation: proof-in 190ms ease-out;
+    }
+    @keyframes proof-in {
+      from {
+        transform: translateY(4px);
+        opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proof,
+    .proof .stub svg {
+      transition: none;
+      transform: none !important;
+    }
+  }
+}

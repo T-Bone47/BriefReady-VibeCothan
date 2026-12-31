@@ -1,0 +1,1206 @@
+{
+  "passed": 300,
+  "total": 300,
+  "results": [
+    {
+      "group": "Deliverables",
+      "input": "Please build our portfolio site."
+    },
+    {
+      "group": "Deliverables",
+      "input": "A new online store for our books."
+    },
+    {
+      "group": "Deliverables",
+      "input": "Our association needs a landing page."
+    },
+    {
+      "group": "Deliverables",
+      "input": "Design a dashboard for dispatchers."
+    },
+    {
+      "group": "Deliverables",
+      "input": "Our team wants a chatbot for visitors."
+    },
+    {
+      "group": "Deliverables",
+      "input": "We want a bakery website."
+    },
+    {
+      "group": "Deliverables",
+      "input": "Produce a brochure for our exhibition."
+    },
+    {
+      "group": "Deliverables",
+      "input": "The project is a web app for teachers."
+    },
+    {
+      "group": "Deliverables",
+      "input": "Please quote a storefront for musicians."
+    },
+    {
+      "group": "Deliverables",
+      "input": "Commissioning a logo design for our choir."
+    },
+    {
+      "group": "Form types",
+      "input": "We need a cake order form."
+    },
+    {
+      "group": "Form types",
+      "input": "A salon booking form for our stylists."
+    },
+    {
+      "group": "Form types",
+      "input": "Please make a catering enquiry form."
+    },
+    {
+      "group": "Form types",
+      "input": "Build the workshop registration form."
+    },
+    {
+      "group": "Form types",
+      "input": "I need a feedback form for alumni."
+    },
+    {
+      "group": "Form types",
+      "input": "Set up a customer intake form."
+    },
+    {
+      "group": "Form types",
+      "input": "Create a consultation request form."
+    },
+    {
+      "group": "Form types",
+      "input": "Please send an estimate for a table reservation form."
+    },
+    {
+      "group": "Form types",
+      "input": "Set up a course sign-up form."
+    },
+    {
+      "group": "Form types",
+      "input": "We want a job application form."
+    },
+    {
+      "group": "Inputs",
+      "input": "Collect name and phone."
+    },
+    {
+      "group": "Inputs",
+      "input": "Capture the postal address."
+    },
+    {
+      "group": "Inputs",
+      "input": "Fields: quantity and flavour."
+    },
+    {
+      "group": "Inputs",
+      "input": "Ask for the preferred time."
+    },
+    {
+      "group": "Inputs",
+      "input": "Customer must enter a delivery address."
+    },
+    {
+      "group": "Inputs",
+      "input": "Form fields: address, postcode."
+    },
+    {
+      "group": "Inputs",
+      "input": "Collect pickup date and quantity."
+    },
+    {
+      "group": "Inputs",
+      "input": "Attendees must provide a badge name."
+    },
+    {
+      "group": "Inputs",
+      "input": "Capture dietary preferences."
+    },
+    {
+      "group": "Inputs",
+      "input": "Collect name, email and reference number."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "We’ll supply photos."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "We will provide the copy."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "Our team will send images separately."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "The client will provide all content."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "You will write text for visitors."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "We supply assets separately."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "I’ll share our logo."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "Client will upload product photos."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "I'll deliver videos."
+    },
+    {
+      "group": "Responsibilities",
+      "input": "We will provide copy and images."
+    },
+    {
+      "group": "Scope",
+      "input": "The first version has five pages."
+    },
+    {
+      "group": "Scope",
+      "input": "Please build 2 screens."
+    },
+    {
+      "group": "Scope",
+      "input": "It should be a single-page layout."
+    },
+    {
+      "group": "Scope",
+      "input": "Pages: Home, About, Services."
+    },
+    {
+      "group": "Scope",
+      "input": "We want Home and Contact pages."
+    },
+    {
+      "group": "Scope",
+      "input": "Sections: Intro and Pricing."
+    },
+    {
+      "group": "Scope",
+      "input": "Screens: Details, Summary."
+    },
+    {
+      "group": "Scope",
+      "input": "Allow for three screens at launch."
+    },
+    {
+      "group": "Scope",
+      "input": "I am requesting 4 pages."
+    },
+    {
+      "group": "Scope",
+      "input": "Limit this to one page."
+    },
+    {
+      "group": "Features",
+      "input": "Please add search."
+    },
+    {
+      "group": "Features",
+      "input": "Integrate live chat for agents."
+    },
+    {
+      "group": "Features",
+      "input": "Support shopping cart persistence."
+    },
+    {
+      "group": "Features",
+      "input": "Visitors need order tracking."
+    },
+    {
+      "group": "Features",
+      "input": "Add user accounts."
+    },
+    {
+      "group": "Features",
+      "input": "The team needs email notifications."
+    },
+    {
+      "group": "Features",
+      "input": "Show customer reviews."
+    },
+    {
+      "group": "Features",
+      "input": "We require inventory management."
+    },
+    {
+      "group": "Features",
+      "input": "Create a gallery for our artists."
+    },
+    {
+      "group": "Features",
+      "input": "Include filters by brand."
+    },
+    {
+      "group": "Constraints",
+      "input": "Build it on Shopify."
+    },
+    {
+      "group": "Constraints",
+      "input": "Please use React."
+    },
+    {
+      "group": "Constraints",
+      "input": "This must support iOS."
+    },
+    {
+      "group": "Constraints",
+      "input": "We prefer TypeScript."
+    },
+    {
+      "group": "Constraints",
+      "input": "Android support is required."
+    },
+    {
+      "group": "Constraints",
+      "input": "We already chose WordPress."
+    },
+    {
+      "group": "Constraints",
+      "input": "Use Webflow for delivery."
+    },
+    {
+      "group": "Constraints",
+      "input": "Make the layout responsive."
+    },
+    {
+      "group": "Constraints",
+      "input": "The team chose Vue."
+    },
+    {
+      "group": "Constraints",
+      "input": "Keep it mobile-friendly."
+    },
+    {
+      "group": "Budgets",
+      "input": "Budget is ₹50,000."
+    },
+    {
+      "group": "Budgets",
+      "input": "Total USD 2500."
+    },
+    {
+      "group": "Budgets",
+      "input": "We have $350 available."
+    },
+    {
+      "group": "Budgets",
+      "input": "Our cap is £3,000."
+    },
+    {
+      "group": "Budgets",
+      "input": "Please stay within INR 40,000."
+    },
+    {
+      "group": "Budgets",
+      "input": "Budget €900."
+    },
+    {
+      "group": "Budgets",
+      "input": "We set aside ₹25k."
+    },
+    {
+      "group": "Budgets",
+      "input": "Funding: Rs 10000."
+    },
+    {
+      "group": "Budgets",
+      "input": "We can spend INR 2 lakh."
+    },
+    {
+      "group": "Budgets",
+      "input": "The budget is $2,500."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Launch by 2028-02-29."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Ship on 12 May 2027."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Deadline February 17, 2028."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Publish 3rd July 2027."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Due 2027-11-30."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Go live 5 Jun 2028."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Launch no later than 19 March 2027."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Deliver by January 1st, 2028."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Launch on 24-Sep-2027."
+    },
+    {
+      "group": "Firm launch",
+      "input": "Public release Apr 4, 2027."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Deliver ASAP."
+    },
+    {
+      "group": "Relative timing",
+      "input": "We need it as soon as possible."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Launch within three weeks."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Please ship by Friday."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Have it done tomorrow."
+    },
+    {
+      "group": "Relative timing",
+      "input": "We need delivery in 2 working days."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Release next quarter."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Ready by EOD."
+    },
+    {
+      "group": "Relative timing",
+      "input": "We need this urgently."
+    },
+    {
+      "group": "Relative timing",
+      "input": "Ship at the end of the month."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Due 05/06/27."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Go live May 12."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Launch on 1 July."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Our deadline is 10/12."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Target Apr 3."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Publish August 23rd."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Go live 11/07/2027."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Launch 4th June."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "Please ship next Monday."
+    },
+    {
+      "group": "Incomplete timing",
+      "input": "We want a flexible deadline."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Launch by 29 February 2027."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Go live on 2027-04-31."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Targeting 2027-11-10."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "The event date is 12 March 2028."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Meeting on 14 May 2027."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Launch by 2027-13-02."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Release before 12 July 2027."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Go live on 31 September 2027."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Release around May 10, 2027."
+    },
+    {
+      "group": "Unreliable dates",
+      "input": "Launch 2027-01-00."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "No checkout."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "We do not need online payments."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "Exclude Stripe."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "Skip the payment gateway."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "Do not add Razorpay."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "No card processing."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "PayPal is out of scope."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "Remove checkout."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "We won't accept payments."
+    },
+    {
+      "group": "Excluded payments",
+      "input": "Never add Stripe."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Maybe add login."
+    },
+    {
+      "group": "Conditional features",
+      "input": "We might need search."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Include filters if possible."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Gallery is optional."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Could we add a map?"
+    },
+    {
+      "group": "Conditional features",
+      "input": "Live chat is tentative."
+    },
+    {
+      "group": "Conditional features",
+      "input": "We may want a newsletter."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Consider a shopping cart."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Order tracking is for phase two."
+    },
+    {
+      "group": "Conditional features",
+      "input": "Perhaps add user accounts."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Keep the colours modern."
+    },
+    {
+      "group": "Subjective language",
+      "input": "We like sleek typography."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Make it minimal."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Use a clean look."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Our client requested simple navigation."
+    },
+    {
+      "group": "Subjective language",
+      "input": "The flow should be intuitive."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Make it user-friendly."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Give it a beautiful finish."
+    },
+    {
+      "group": "Subjective language",
+      "input": "It should be easy for beginners."
+    },
+    {
+      "group": "Subjective language",
+      "input": "Keep things affordable."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Done when the owner approves."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Ready when the editor signs."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Complete when all links work."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Acceptance criteria: labels are readable."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Sign off when the review ends."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Passes when every button works."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Done when the PDF opens."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Ready when the client agrees."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Acceptance criteria: exports work."
+    },
+    {
+      "group": "Approval rules",
+      "input": "Complete when keyboard navigation works."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "We need a simple cake order form ASAP. We’ll supply photos. No online payments."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "Build a website with no checkout."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "Please provide an order form without Stripe."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "Build a website with login and no payments."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "Build a mobile app. No login."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "A landing page with a contact form. No checkout."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "We need a registration form. Collect name and email. No payments."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "Design a catering enquiry form. Exclude PayPal."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "We want a web app. Pages: Home and About. No login."
+    },
+    {
+      "group": "Mixed requests",
+      "input": "Create a booking form. Only collect requests. No automatic reservations."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Add Stripe. No payments."
+    },
+    {
+      "group": "Conflicts",
+      "input": "No login. Add login."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Launch by 15 January 2028. Launch on 2028-01-20."
+    },
+    {
+      "group": "Conflicts",
+      "input": "We have ₹20k. Budget is ₹40k."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Include search. Exclude search."
+    },
+    {
+      "group": "Conflicts",
+      "input": "No checkout. Add PayPal."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Add filters. No filters."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Add a map. Remove the map."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Deadline 2028-06-01. Deadline 3 June 2028."
+    },
+    {
+      "group": "Conflicts",
+      "input": "Include live chat. Skip live chat."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Build a website ASAP."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "We want a booking form."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Design a mobile app."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Build a modern website."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Create a cake order form."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Create a dashboard."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "We need a landing page."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Make a portfolio site."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "We need a form next week."
+    },
+    {
+      "group": "Accepted replies",
+      "input": "Build a shop website. No Stripe."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "No online payments for our store."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "Do not include login."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "We do not want Stripe."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "No checkout on launch."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "Exclude the shopping cart."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "We might include a gallery."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "Maybe include search."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "Add filters if the owner agrees."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "We may want live chat."
+    },
+    {
+      "group": "Simulated provider guard",
+      "input": "Perhaps support PayPal."
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Also collect phone number"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Collect pickup date too"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Add postcode"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Include company"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Collect a dietary preference"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Ask for a postal address"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Capture the order number"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Also collect quantity"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Add the phone field"
+    },
+    {
+      "group": "Additional fields",
+      "input": "Create a registration form. Collect name and email. → Collect a delivery note as well"
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect email and name. → Remove name."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and email. → Remove email."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and phone. → Remove phone."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and address. → Remove address."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and postcode. → Remove postcode."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and quantity. → Remove quantity."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and company. → Remove company."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and zip code. → Remove zip code."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and pickup date. → Remove pickup date."
+    },
+    {
+      "group": "Partial removal",
+      "input": "Build a booking form. Collect name and phone number. → Remove phone number."
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Only collect phone"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Collect address instead"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Collect only quantity"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Collect only their postcode"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Only collect a name"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Ask for company instead"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Capture phone number instead"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Collect only a first name"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Collect only an email address"
+    },
+    {
+      "group": "Field replacement",
+      "input": "Create a registration form. Collect name and email. → Ask for pickup date instead"
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Actually launch by 15 May 2027, not 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Change launch from 10 May 2027 to 2027-06-02."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Deadline 1 July 2027 instead of 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Move delivery from 10 May 2027 to 11 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Go live on May 20, 2027, not 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Please launch by 9 September 2027 rather than 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Release on 2027-06-28 not 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Due 12th May 2027, not 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → New deadline 29 February 2028, not 10 May 2027."
+    },
+    {
+      "group": "Date corrections",
+      "input": "Launch by 10 May 2027. → Shift the deadline from 10 May 2027 to 14 Jun 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Maybe launch by 15 May 2027, not 10 May 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Deadline 11 June 2027 or 12 June 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Launch by 31 April 2027, not 10 April 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Launch on 3 June 2027, not 4 June 2027?"
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Move launch from 1 July 2027 to 10 July 2027 if approved."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Delivery between 1 May 2027 and 3 May 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Do not launch by 15 May 2027, not 10 May 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Launch around 10 September 2027 instead of 1 October 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Meeting on 11 April 2027, not 10 April 2027."
+    },
+    {
+      "group": "Unsettled corrections",
+      "input": "Launch 1 August 2027 or perhaps 4 August 2027."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a logo for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a poster for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a illustration for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a brand identity for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a flyer for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a pitch deck for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a brand kit for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a presentation for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a brand guidelines for a cafe. No website."
+    },
+    {
+      "group": "Creative briefs",
+      "input": "Design a brochure for a cafe. No website."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "A fleet dashboard for managers."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "A dashboard. Data source: sales CSV."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Develop a coaching app."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Create an app with three screens."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Build a web app with two screens."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Create a store for ceramics. We need a storefront."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Build a chatbot for visitors."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Make a chatbot. Data source: handbooks."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Create an online store. No payments."
+    },
+    {
+      "group": "Contextual priorities",
+      "input": "Create a landing page for our band."
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Data source: payroll CSV"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Connect to the catalogue"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Read from our spreadsheet"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Channels: SMS and web"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Audience: new parents"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Target market: teachers"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Send SVG and PNG files"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Formats: print and web"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Platform: Android tablets"
+    },
+    {
+      "group": "Contextual answers",
+      "input": "Users: dispatchers"
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include search. → Remove search."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include login. → Remove login."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include filters. → Remove filters."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include live chat. → Remove live chat."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include CSV export. → Remove CSV export."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include gallery. → Remove gallery."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include analytics. → Remove analytics."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include offline mode. → Remove offline mode."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include push notifications. → Remove push notifications."
+    },
+    {
+      "group": "Feature reversals",
+      "input": "Build an app. Include order tracking. → Remove order tracking."
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "Website urgently"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "We need an app tomorrow"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "Build an order form today"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "Create a logo by EOD"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "A dashboard tonight"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "A registration form tomorrow"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "Chatbot needed urgently"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "A poster today"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "A web app tonight"
+    },
+    {
+      "group": "Urgent launch priority",
+      "input": "Need a storefront by EOD"
+    }
+  ]
+}

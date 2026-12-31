@@ -1,0 +1,393 @@
+/* One design for the review dialog and printed client copies. */
+.client-sheet {
+  --rule: #d6dfea;
+  --label: #374d6c;
+  --accent: #234c98;
+  --row-space: 0.51em;
+  --section-space: 1.45em;
+  background: white;
+  color: #142742;
+  font:
+    450 14px/1.42 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.009em;
+  overflow-wrap: anywhere;
+}
+.sheet-frame {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.sheet-frame td {
+  padding: 0;
+  vertical-align: top;
+}
+.sheet-brand,
+.sheet-brand strong,
+.sheet-title,
+.sheet-status,
+.client-sheet h2,
+.sign-lines,
+.sign-lines span,
+.client-sheet li {
+  display: flex;
+  align-items: center;
+}
+.sheet-brand {
+  justify-content: space-between;
+  border-bottom: 2px solid #193562;
+  padding-bottom: 0.65em;
+  color: #15335f;
+}
+.sheet-brand strong {
+  font-size: 1.36em;
+  font-weight: 730;
+  letter-spacing: -0.055em;
+  gap: 0.32em;
+}
+.sheet-brand svg {
+  width: 1.32em;
+  height: 1.32em;
+}
+.sheet-brand > span {
+  font-weight: 690;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.76em;
+  color: var(--accent);
+}
+.sheet-title {
+  padding: 1.38em 0 0.1em;
+  gap: 1em;
+  justify-content: space-between;
+  break-inside: avoid;
+  break-after: avoid;
+}
+.sheet-title > div {
+  min-width: 0;
+}
+.sheet-title h1 {
+  font: 650 2.52em/1.15 var(--serif);
+  letter-spacing: -0.042em;
+}
+.sheet-status {
+  flex-wrap: wrap;
+  gap: 0.7em;
+  color: var(--label);
+  font-size: 0.91em;
+  font-weight: 540;
+  margin-top: 0.83em;
+}
+.slices {
+  width: 7.5em;
+  display: flex;
+  gap: 3px;
+}
+.slices i {
+  flex: 1;
+  border-top: 5px solid #d4deec;
+  border-radius: 2px;
+}
+.slices i.filled {
+  border-color: #187657;
+}
+.brief-art {
+  width: 9.1em;
+  height: auto;
+  flex: none;
+}
+.client-sheet h2 {
+  padding: 0 0 0.34em;
+  gap: 0.65em;
+  font:
+    650 1.26em/1.25 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.028em;
+  border-bottom: 1px solid #8fa1ba;
+  margin: var(--section-space) 0 0;
+  break-inside: avoid;
+  break-after: avoid;
+}
+.client-sheet h2 > span {
+  font:
+    700 0.76em/1.25 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.client-sheet h2 small {
+  margin-left: auto;
+  letter-spacing: 0;
+  font:
+    600 0.69em/1.4 Inter,
+    Arial,
+    sans-serif;
+  color: var(--label);
+}
+.open-items h2 small {
+  color: #864a07;
+}
+.brief-row {
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr);
+  column-gap: 1em;
+  align-items: baseline;
+}
+.brief-row dt {
+  font-size: 0.91em;
+  color: var(--label);
+  font-weight: 620;
+}
+.brief-row.outside dt {
+  color: #963c2c;
+}
+.client-sheet li,
+.brief-row,
+.empty-row {
+  break-inside: avoid;
+  padding: var(--row-space) 0;
+}
+.brief-row + .brief-row,
+.client-sheet li + li {
+  border-top: 1px solid var(--rule);
+}
+.client-sheet li {
+  align-items: flex-start;
+  gap: 0.76em;
+}
+.task-box {
+  width: 1.04em;
+  height: 1.04em;
+  margin-top: 0.16em;
+  border: 1.2px solid #58708e;
+  border-radius: 3px;
+  flex: none;
+}
+.task-box.done {
+  border-color: #167152;
+  color: #167152;
+}
+.task-box svg {
+  width: 100%;
+  height: 100%;
+}
+.sign-off {
+  break-inside: avoid;
+}
+.sign-off > div {
+  font-size: 0.92em;
+  color: var(--label);
+  margin-top: 0.75em;
+}
+.sign-off .sign-lines {
+  gap: 2em;
+  font-weight: 560;
+  margin-top: 1.95em;
+  align-items: flex-end;
+}
+.sign-off .write-in {
+  border-bottom: 1px solid #899bb3;
+  margin-top: 2.35em;
+}
+.sign-lines span {
+  gap: 0.75em;
+  flex: 1;
+  align-items: flex-end;
+}
+.sign-lines span:first-child {
+  flex: 2;
+}
+.sign-lines span:after {
+  content: '';
+  border-bottom: 1px solid #899bb3;
+  flex: 1;
+  margin-bottom: 0.2em;
+}
+dialog:has(.client-sheet) {
+  width: min(760px, 96vw);
+}
+@media screen {
+  .export-files {
+    justify-content: center;
+  }
+  .pdf-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .pdf-controls select {
+    margin: 0;
+    width: auto;
+    padding: 7px 5px;
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .pdf-controls button {
+    white-space: nowrap;
+  }
+  @media (max-width: 440px) {
+    .modal .pdf-controls button {
+      padding-inline: 9px;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .modal .pdf-controls select {
+      font-size: 13px;
+    }
+    .modal:has(.client-sheet) > .bottom {
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .modal:has(.client-sheet) > .bottom > button {
+      padding-inline: 7px;
+    }
+  }
+  @media (max-width: 360px) {
+    .modal .pdf-controls button svg {
+      display: none;
+    }
+  }
+  .modal:has(.client-sheet) > .bottom {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    border-top: 1px solid var(--rule, #d6dfea);
+    padding-block: 10px;
+  }
+  .modal:has(.client-sheet) {
+    padding-bottom: 0;
+  }
+  .modal .client-sheet {
+    container-type: inline-size;
+  }
+  @container (max-width:510px) {
+    .brief-row {
+      display: block;
+    }
+    .brief-row dt {
+      margin-bottom: 0.2em;
+    }
+    .sheet-title h1 {
+      font-size: 1.84em;
+    }
+    .sheet-title .brief-art {
+      width: 6.5em;
+    }
+    .client-sheet h2 {
+      font-size: 1.12em;
+      gap: 0.42em;
+    }
+    .sheet-status {
+      display: grid;
+    }
+    .sheet-brand strong {
+      font-size: 1.2em;
+    }
+    .sheet-brand > span {
+      font-size: 0.68em;
+      letter-spacing: 0.1em;
+    }
+    .sign-off .sign-lines {
+      gap: 1em;
+    }
+    .sign-lines span:first-child {
+      flex: 1.3;
+    }
+  }
+  @container (max-width:335px) {
+    .sheet-title .brief-art {
+      display: none;
+    }
+    .client-sheet h2 {
+      flex-wrap: wrap;
+    }
+  }
+}
+@media print {
+  /* Keep the printer's selected sheet size. The table reserves margins on
+     every page and keeps the browser's URL out of the client document. */
+  @page {
+    size: auto;
+    margin: 0;
+  }
+  html,
+  body,
+  #root,
+  .printing {
+    background: white;
+    margin: 0;
+    padding: 0;
+    overflow: visible !important;
+    height: auto;
+    min-height: 0;
+  }
+  #root > :not(.printing),
+  dialog,
+  dialog::backdrop {
+    display: none !important;
+  }
+  .printing {
+    display: block;
+  }
+}
+/* Both the browser print path and the fixed-width download use these rules. */
+.printing .client-sheet {
+  padding-inline: 15mm;
+  font-size: 10.5pt;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printing .sheet-frame thead {
+  display: table-header-group;
+  break-inside: avoid;
+}
+.printing .sheet-frame tfoot {
+  display: table-footer-group;
+  break-inside: avoid;
+}
+.printing .sheet-brand {
+  padding-top: 12mm;
+}
+.printing .sheet-end {
+  height: 12mm;
+}
+.printing .client-sheet.condensed {
+  --row-space: 0.35em;
+  --section-space: 1em;
+  font-size: 10.25pt;
+}
+.printing .condensed .sheet-title {
+  padding-top: 0.95em;
+}
+.printing .condensed .brief-art {
+  width: 8em;
+}
+.printing .condensed .sign-lines {
+  margin-top: 1.22em;
+}
+.printing .condensed .write-in {
+  display: none;
+}
+@media print {
+  .client-sheet .closing {
+    break-inside: avoid;
+  }
+  .client-sheet.extended .closing {
+    break-before: page;
+  }
+  .client-sheet h2 + dl,
+  .client-sheet h2 + ul {
+    break-before: avoid;
+  }
+  .client-sheet .brief-row:last-child,
+  .client-sheet li:last-child {
+    break-before: avoid;
+  }
+}

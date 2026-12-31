@@ -1,0 +1,293 @@
+.meter {
+  gap: 5px;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.meter svg:first-child {
+  width: 34px;
+  height: 34px;
+  transform: rotate(-90deg);
+  stroke: var(--line);
+  stroke-width: 4;
+  fill: none;
+}
+.meter circle + circle {
+  stroke: var(--blue);
+  stroke-linecap: round;
+}
+.meter svg:last-child {
+  width: 14px;
+}
+.score {
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: var(--blue);
+}
+.score small {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.decision,
+.storage > * {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.decision small {
+  margin-left: auto;
+  text-align: right;
+}
+.decision svg,
+.storage svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue);
+}
+.storage label {
+  position: relative;
+  cursor: pointer;
+  color: var(--blue);
+  overflow: hidden;
+}
+.storage input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.storage label:focus-within {
+  outline: 2px solid var(--blue);
+}
+.decisionLink {
+  margin-right: auto;
+}
+.change {
+  margin: 12px 0;
+}
+.change summary {
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.change > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.change section {
+  background: var(--canvas);
+  padding: 12px;
+  border-radius: 10px;
+}
+.change section p {
+  font-size: 14px;
+  padding-top: 5px;
+}
+.change .old {
+  color: #963c2d;
+  text-decoration: line-through;
+}
+.change .fresh {
+  color: #066246;
+  font-weight: 600;
+}
+.guide {
+  width: min(var(--page), 100% - var(--outer) * 2);
+  margin: 0 auto 16px;
+  display: flex;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 4px solid var(--blue);
+  padding: 12px 20px;
+  background: #e9efff;
+  flex-wrap: wrap;
+}
+.guide small,
+.guide strong {
+  display: block;
+}
+.guide p {
+  font-size: 14px;
+}
+@media (max-width: 1120px) and (min-width: 801px) {
+  .subbar {
+    gap: 6px;
+  }
+  .tourLaunch {
+    font-size: 12px;
+  }
+  .tourLaunch svg,
+  .subactions span,
+  .mode svg:last-child {
+    display: none;
+  }
+  .meter span span {
+    display: none;
+  }
+  .subactions button {
+    width: 33px;
+  }
+  nav button {
+    gap: 5px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 930px) and (min-width: 801px) {
+  .tourLaunch {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --dock: calc(60px + env(safe-area-inset-bottom));
+  }
+  .screen {
+    padding-bottom: var(--dock);
+  }
+  .subbar {
+    position: static;
+    height: 50px;
+    justify-content: flex-end;
+  }
+  .tourLaunch {
+    margin-right: auto;
+    font-size: 13px;
+  }
+  .subactions button {
+    width: 39px;
+  }
+  .guide {
+    max-width: 640px;
+    padding: 10px 14px;
+  }
+  nav {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    height: var(--dock);
+    margin: 0;
+    justify-content: center;
+    gap: 5px;
+  }
+  nav button {
+    flex: 1;
+    max-width: 205px;
+    min-height: 46px;
+    gap: 3px;
+    flex-direction: column;
+    font-size: 12px;
+    padding: 1px;
+  }
+  nav button svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  nav button[aria-current] {
+    box-shadow: none;
+    background: var(--pale);
+  }
+  .result > .bottom {
+    bottom: var(--dock);
+    padding-bottom: 8px;
+  }
+  html {
+    scroll-padding-block: 12px calc(var(--dock) + 80px);
+  }
+  .meter span span,
+  .meter svg:last-child {
+    display: none;
+  }
+  .decisionLink {
+    margin-right: 0;
+  }
+  .change > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 360px) {
+  .subactions button {
+    width: 35px;
+  }
+  .decisionLink {
+    display: none;
+  }
+  .meter {
+    font-size: 12px;
+  }
+}
+@media (max-height: 580px) and (max-width: 800px) {
+  .result > .bottom {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter circle + circle {
+    transition: stroke-dasharray 0.25s ease-out;
+  }
+  .finding,
+  .decision {
+    transition:
+      color 0.12s,
+      background 0.12s,
+      transform 0.15s;
+  }
+  .guide,
+  .change[open] > div {
+    animation: appear 0.14s ease-out;
+  }
+}
+
+.modal .storage label {
+  display: flex;
+}
+.modal .score {
+  font-size: 32px;
+  line-height: 1.15;
+}
+.modal .score small {
+  margin-left: 6px;
+  letter-spacing: normal;
+}
+.mobileLabel {
+  display: none;
+}
+@media (max-width: 800px) {
+  .mobileLabel {
+    display: block;
+    margin-right: auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dim);
+    max-width: 47vw;
+  }
+  .screen:has(.guide) .workspace:not(.later) .result > .bottom {
+    position: static;
+  }
+  .modal .candidate .line {
+    gap: 6px;
+  }
+}
+@media (max-height: 750px) and (max-width: 800px) {
+  .workspace:not(.later) .result > .bottom {
+    position: static;
+  }
+}

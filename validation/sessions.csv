@@ -1,0 +1,7 @@
+participant,task,condition,device,build,mode,seconds,missed_decisions,unsupported_promises,first_hesitation,reply_review,undo,follow_up
+P1,A,unaided,,,,,,,,,,
+P1,B,with app,,,,,,,,,,
+P2,A,with app,,,,,,,,,,
+P2,B,unaided,,,,,,,,,,
+P3,A,unaided,,,,,,,,,,
+P3,B,with app,,,,,,,,,,

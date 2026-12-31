@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 216" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f3f8ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#dceaff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".2" x2=".8" y1=".9" y2="0">
+      <stop stop-color="#1137cf"/><stop offset="1" stop-color="#487aff"/>
+    </linearGradient>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1" fill="#799fe9" opacity=".22"/>
+    </pattern>
+    <path id="cloud" d="M0 23h98c-2-10-10-14-19-12-4-23-38-27-45 0-8-6-18-2-21 5C7 15 2 18 0 23Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v216H0z"/>
+  <path fill="url(#paper)" d="M0 0h640v216H0z"/>
+  <g fill="#fff" stroke="#afcaff" stroke-width="1.2">
+    <use href="#cloud" transform="translate(68 52) scale(.85)"/>
+    <use href="#cloud" transform="translate(541 91) scale(.64)"/>
+    <use href="#cloud" transform="translate(316 131) scale(.42)"/>
+  </g>
+  <path d="M0 161q60-31 151 10t185 0q91-37 198-5t106-9v59H0Z" fill="#d7e7ff"/>
+  <path d="M640 133c-91 5-113 82-278 55C195 165 187 196 0 170v46h640Z" fill="#c5daff"/>
+  <path fill="#adcaff" d="M0 159c85 0 138 72 322 41 124-21 162 44 318-40v56H0Z"/>
+  <path d="M0 196c112-24 172 48 361 6 161-36 190-3 279-18v32H0Z" fill="#93b7fc"/>
+  <path d="M-8 105c79 66 240 80 264 5 20-63-74-62-61 2 14 68 133 13 194-30" stroke="#4271f4" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="6 7"/>
+  <g transform="rotate(-7 462 69)">
+    <path d="m379 55 147-35-85 70Z" fill="#719dff"/>
+    <path d="m424 80 102-60-85 98Z" fill="#1232af"/>
+    <path d="m441 118 4-33 81-65Z" fill="#91b4ff"/>
+    <path d="m441 118 4-33 19 11Z" fill="#486be7"/>
+    <path d="m439 83 87-63-46 94Z" fill="url(#fold)"/>
+    <path d="m439 83 87-63-78 64 32 30Z" fill="#638fff"/>
+  </g>
+  <path stroke="#658ff7" stroke-width="1.8" stroke-linecap="round" d="m333 44 25 5m-8-18 16 7m-66 4h1"/>
+</svg>
