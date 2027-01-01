@@ -83,6 +83,8 @@ import './workspace.css';
 import './studio.css';
 import './document.css';
 import './interaction.css';
+import { Appearance, DeskLamp, useAppearance } from './Appearance';
+import './desk.css';
 import { Proof, ReplyPreview, Trace } from './studio';
 import { QuickActions } from './actions';
 
@@ -134,6 +136,7 @@ const exampleIcons = [
 const steps = ['Review', 'Questions', 'Brief'] as const;
 type Step = (typeof steps)[number];
 type Dialog =
+  | 'appearance'
   | 'proof'
   | 'actions'
   | 'request'
@@ -557,7 +560,8 @@ function Deliver({
   );
 }
 function App() {
-  const [blueprint, setBlueprint] = useState(true);
+  const appearance = useAppearance();
+  const { desk, blueprint, focus: concentrating } = appearance.preferences;
   const [paper, setPaper] = useState<import('./downloadBrief').Paper>('A4');
   const [highlighted, showHighlights] = useState(true);
   const [p, set] = useState(() => project(examples[0].name, examples[0].text));
@@ -941,13 +945,18 @@ function App() {
   }
   return (
     <>
-      <div className="screen">
+      <div className="screen" data-desk={desk} data-focus={concentrating}>
         <header>
           <div className="bar">
             <div className="brand">
               <img src="/mark.svg" width="35" alt="" />
               BriefReady
             </div>
+            <DeskLamp
+              on={desk !== 'Night'}
+              toggle={() => appearance.change({ desk: desk === 'Night' ? 'Day' : 'Night' })}
+              settings={() => show('appearance')}
+            />
             {nav}
             <div className="bar-actions">
               <button
@@ -967,9 +976,9 @@ function App() {
               >
                 <CircleHelp />
               </button>
-              <button className="new" onClick={() => request()}>
+              <button className="new" aria-label="New request" onClick={() => request()}>
                 <Plus />
-                New request
+                <span>New request</span>
               </button>
               <button className="primary topcopy" aria-label="Copy brief" onClick={copyBrief}>
                 {notice === 'Brief copied' ? (
@@ -997,6 +1006,14 @@ function App() {
             <ChevronDown />
             {current && <small>Example</small>}
           </button>
+          {concentrating && (
+            <button
+              className="link leave-focus"
+              onClick={() => appearance.change({ focus: false })}
+            >
+              Exit focus
+            </button>
+          )}
           {tourButton}
           <button className="mode" onClick={() => show('ai')}>
             <ShieldCheck />
@@ -1061,7 +1078,7 @@ function App() {
                   className="icon sheetToggle"
                   title={blueprint ? 'Show illustrated letter' : 'Show blueprint'}
                   aria-label={blueprint ? 'Show illustrated letter' : 'Show blueprint'}
-                  onClick={() => setBlueprint(!blueprint)}
+                  onClick={() => appearance.change({ blueprint: !blueprint })}
                 >
                   {blueprint ? <Landscape /> : <DraftingCompass />}
                 </button>
@@ -1171,19 +1188,17 @@ function App() {
                 </div>
               </aside>
             )}
-            {!focus &&
-              p.message.length <= 240 &&
-              (blueprint ? (
-                <Proof
-                  p={p}
-                  play={
-                    current && !p.log.length && tour === undefined ? () => show('proof') : undefined
-                  }
-                  inspect={() => show('readiness')}
-                />
-              ) : (
-                <div className="flight" aria-hidden="true" />
-              ))}
+            {!focus && (
+              <Proof
+                p={p}
+                blueprint={blueprint}
+                compact={concentrating || p.message.length > 240}
+                play={
+                  current && !p.log.length && tour === undefined ? () => show('proof') : undefined
+                }
+                inspect={() => show('readiness')}
+              />
+            )}
             <div className="meta">
               <button onClick={() => show('ai')}>
                 <ScanText />
@@ -1443,8 +1458,8 @@ function App() {
             )}
           </article>
         </main>
-        {tab === 'Review' && lit && !modal && lit.source === p.message && (
-          <Trace key={key(lit)} index={p.facts.indexOf(lit)} />
+        {tab === 'Review' && lit && !modal && !concentrating && lit.source === p.message && (
+          <Trace key={desk + key(lit)} index={p.facts.indexOf(lit)} />
         )}
         <footer>
           <span>
@@ -1454,6 +1469,9 @@ function App() {
           <button className="footerkeys" onClick={() => show('actions')}>
             <Keyboard />
             Quick actions <kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
+          </button>
+          <button className="appearance-link" onClick={() => show('appearance')}>
+            <Palette /> Appearance
           </button>
           <button onClick={() => show('help')}>
             <CircleHelp />
@@ -1468,6 +1486,7 @@ function App() {
               ? 'Replace this review?'
               : {
                   actions: 'Quick actions',
+                  appearance: 'Appearance',
                   proof: 'From reply to brief',
                   readiness: 'Scope readiness',
                   recovery: 'Private projects',
@@ -1501,6 +1520,7 @@ function App() {
             </>
           ) : (
             <>
+              {modal === 'appearance' && <Appearance {...appearance} />}
               {modal === 'proof' && current && (
                 <ReplyPreview
                   p={p}
@@ -1553,6 +1573,19 @@ function App() {
                       },
                     })),
                     { name: 'New request', icon: <Plus />, run: () => request() },
+                    {
+                      name: 'Appearance and lighting',
+                      icon: <Palette />,
+                      run: () => show('appearance'),
+                    },
+                    {
+                      name: concentrating ? 'Exit focus mode' : 'Enter focus mode',
+                      icon: <ScanText />,
+                      run: () => {
+                        appearance.change({ focus: !concentrating });
+                        close();
+                      },
+                    },
                     { name: 'Browse examples', icon: <FolderOpen />, run: () => show('samples') },
                     {
                       name: 'Check scope readiness',

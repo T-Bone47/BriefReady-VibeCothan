@@ -8,16 +8,15 @@ import {
   Play,
   RotateCcw,
   ScanLine,
-  PanelsTopLeft,
   CalendarDays,
-  PenTool,
-  ChartColumn,
+  Monitor,
+  Smartphone,
   ClipboardList,
   Scissors,
+  MessagesSquare,
 } from 'lucide-react';
 import { readiness, reviewed, type Fact } from './engine';
 import { compare, update, pending, type Project } from './review';
-import { examples } from './examples';
 
 // Only draw in the gutter, so the line never obscures the original quote.
 export function Trace({ index }: { index: number }) {
@@ -61,15 +60,24 @@ export function Trace({ index }: { index: number }) {
       });
     };
     measure();
-    const observer = new ResizeObserver(measure);
+    let frame = 0;
+    const schedule = () => {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          measure();
+        });
+    };
+    const observer = new ResizeObserver(schedule);
     observer.observe(panel);
     observer.observe(review);
-    window.addEventListener('scroll', measure, true);
-    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', schedule, true);
+    window.addEventListener('resize', schedule);
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', measure, true);
-      window.removeEventListener('resize', measure);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule, true);
+      window.removeEventListener('resize', schedule);
     };
   }, [index]);
   if (!line) return null;
@@ -85,7 +93,7 @@ export function Trace({ index }: { index: number }) {
       />
       <g stroke="white" strokeWidth="1.6" fill="currentColor">
         <circle r="4.5" />
-        <circle cx={width} cy={delta} r="4.5" />
+        <circle className="trace-end" cx={width} cy={delta} r="4.5" />
       </g>
     </svg>
   );
@@ -146,28 +154,177 @@ function Cake() {
   );
 }
 
-const symbols = [Cake, Scissors, CalendarDays, PanelsTopLeft, PenTool, ChartColumn, ClipboardList];
-export function Proof({ p, play, inspect }: { p: Project; play?: () => void; inspect: () => void }) {
+// Artwork is decorative only. It never contributes evidence or changes project scope.
+const bakeryPattern = /\b(cakes?|baker(y|ies)|pastries|cupcakes?)\b/i;
+function Stamp({ kind, text }: { kind: string; text: string }) {
+  if (bakeryPattern.test(text)) return <Cake />;
+  const Icon = /\b(salon|haircut|barber)\b/i.test(text)
+    ? Scissors
+    : kind === 'Form'
+      ? ClipboardList
+      : kind === 'App'
+        ? Smartphone
+        : kind === 'Chatbot'
+          ? MessagesSquare
+          : Monitor;
+  return (
+    <svg
+      viewBox="0 0 112 98"
+      className="stamp"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 85h104M10 90h75M14 13h8m-4-4v8m70 0h9m-4-4v8" strokeWidth="1.4" />
+      {kind === 'Store' ? (
+        <>
+          <path fill="#fffdf3" d="M19 37h74v48H19Z" />
+          <path
+            fill="#ffcd62"
+            d="M12 39 23 18h66l11 21v4q-9 12-18 0-9 12-18 0-8 12-16 0-9 12-18 0-9 12-18 0Z"
+          />
+          <path d="M12 39h88M30 43l6-25m12 25 2-25m14 25-2-25m20 25-6-25M29 85V56h19v29M57 56h28v19H57zM64 65l4-4m-2 9 10-10" />
+        </>
+      ) : kind === 'Design' ? (
+        <>
+          <path fill="#ffcd62" d="M18 72 50 15l17 10-32 56Z" />
+          <path fill="#fffaf1" d="m18 72-4 15 21-6ZM41 82 80 19l18 11-33 52Z" />
+          <path d="m28 56 17 10M49 70l6 4m1-16 7 4m1-16 6 4m1-15 8 5" />
+          <circle cx="75" cy="66" r="16" fill="#ffc183" />
+          <path d="M75 50v32m-16-16h32M80 14V6m-4 4h8" />
+        </>
+      ) : kind === 'Dashboard' ? (
+        <>
+          <rect x="11" y="22" width="90" height="54" rx="5" fill="#fffdf5" />
+          <path d="M12 33h88m-81-5h1m5 0h1M47 76v9m18-9v9" />
+          <path d="M20 67V55h11v12Zm19 0V46h11v21Zm19 0V50h11v17Z" fill="#ffce63" />
+          <path d="M22 48 45 38l17 5 23-13m-8 1 8-1-1 8" />
+          <circle cx="85" cy="56" r="9" fill="#ffc183" />
+        </>
+      ) : (
+        <>
+          <circle cx="56" cy="49" r="34" fill="#ffe197" />
+          <circle cx="56" cy="49" r="30" strokeDasharray="2 4" />
+          <Icon x="36" y="29" width="40" height="40" strokeWidth="1.4" />
+        </>
+      )}
+    </svg>
+  );
+}
+function Scenery({ kind }: { kind: string }) {
+  return (
+    <svg
+      className="scenery"
+      viewBox="0 0 600 138"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1"
+      aria-hidden="true"
+    >
+      {kind === 'Design' ? (
+        <>
+          <path d="M-10 110C42 -80 98 128 214 111S510 -20 610 102M-10 121C42 -69 98 139 214 122S510 -9 610 113" />
+          <g strokeDasharray="4 4">
+            <path d="M0 34h600M23 0v138M563 0v138M0 116h600M0 124L590 8M18 22l560 110" />
+          </g>
+          {[18, 26, 42, 54].map((r) => (
+            <g key={r}>
+              <circle cx="36" cy="107" r={r} />
+              <circle cx="558" cy="77" r={r} />
+            </g>
+          ))}
+        </>
+      ) : kind === 'Store' ? (
+        Array.from({ length: 8 }, (_, i) => (
+          <g transform={'translate(' + (i * 81 - 12) + ' ' + (i % 3) * 9 + ')'} key={i}>
+            <path d="M0 138V42h80v96M3 42V22h74v20M9 37V27h62v10ZM2 44l-4 18h84l-4-18M9 138V78h23v60M41 78h29v38H41zM9 90h23m-8 22h4M47 94l11-11m-7 15 11-11M37 122h37" />
+            {Array.from({ length: 7 }, (_, j) => (
+              <path
+                key={j}
+                transform={'translate(' + (j * 12 - 2) + ' 0)'}
+                d="M2 44 0 62q6 14 12 0V44"
+              />
+            ))}
+          </g>
+        ))
+      ) : (
+        <>
+          <path d="M0 126h600M0 102h600M0 78h600M0 54h600" strokeDasharray="3 4" />
+          {Array.from({ length: 30 }, (_, i) => (
+            <path key={i} d={'M' + (i * 20 + 3) + ' 126v-' + (11 + ((i * 23) % 67)) + 'h12V126Z'} />
+          ))}
+          <path d="m-5 79 43 21 59-64 210 60 124-28 92 33 83-90" strokeWidth="2" />
+          <circle cx="38" cy="100" r="5" />
+          <circle cx="523" cy="101" r="5" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export function Proof({
+  p,
+  play,
+  inspect,
+  blueprint,
+  compact,
+}: {
+  p: Project;
+  play?: () => void;
+  inspect: () => void;
+  blueprint: boolean;
+  compact: boolean;
+}) {
   const facts = reviewed(p.facts);
-  const { open } = readiness(p.facts);
-  const deliverable = facts.find((f) => f.topic === 'Deliverable' && f.status === 'Confirmed')?.quote;
+  const { open, resolved, decisions, percent, kind } = readiness(p.facts);
+  const deliverable = facts.find(
+    (f) => f.topic === 'Deliverable' && f.status === 'Confirmed',
+  )?.quote;
   const date = facts.find((f) => f.topic === 'Launch date' && f.status === 'Confirmed');
   const deadlineOpen = open.some((q) => q.topic === 'Launch date');
   const detail = deadlineOpen ? 'Date needed' : date?.quote;
-  const Icon = symbols[examples.findIndex((e) => e.text === p.message)] ?? ScanLine;
+  const count = resolved.length + '/' + decisions.length;
+  if (compact)
+    return (
+      <div className="compact-proof">
+        <button onClick={inspect}>{count} resolved</button>
+        {play && (
+          <button onClick={play}>
+            <Play />
+            Play reply
+          </button>
+        )}
+      </div>
+    );
+  const bakery = bakeryPattern.test(p.message);
+  const customScene = !bakery && ['Design', 'Store', 'Dashboard'].includes(kind);
   return (
-    <div className="drawing">
+    <div className={'drawing' + (bakery ? ' bakery-scene' : '')} data-kind={kind}>
+      {customScene ? (
+        <Scenery kind={kind} />
+      ) : (
+        !blueprint && <div aria-hidden="true" className="flight" />
+      )}
       <div className="proof">
         <div className="slip">
           <div className="technical" aria-hidden="true">
-            <Icon />
+            <Stamp text={p.message} kind={kind} />
           </div>
           <div className="spec">
-            <div className="serial">
+            <div className="serial" title={count + ' decisions resolved'}>
               <i />
-              Scope snapshot
+              Scope · {count}
             </div>
-            <strong title={deliverable}>{deliverable || 'Deliverable pending'}</strong>
+            <strong title={deliverable}>
+              {deliverable || 'Deliverable pending'}
+              <i
+                className="ticket-progress"
+                style={{ transform: 'scaleX(' + percent / 100 + ')' }}
+              />
+            </strong>
             <span key={detail} className="proof-date" title={detail}>
               {detail ? (
                 <>
@@ -220,7 +377,9 @@ export function ReplyPreview({
 }) {
   const [frames] = useState(() => previewFrames(p, reply));
   const [index, set] = useState(0);
-  const [playing, play] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, play] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const last = frames.length - 1;
   const { snapshot, change } = frames[index];
   const comparison = change && compare(frames[index - 1].snapshot, change);
@@ -280,7 +439,9 @@ export function ReplyPreview({
                 key={i}
                 aria-current={index === i ? 'step' : undefined}
                 className={index >= i ? 'seen' : ''}
-                aria-label={i ? 'Show answer ' + i + ' for ' + change?.topic : 'Show original review'}
+                aria-label={
+                  i ? 'Show answer ' + i + ' for ' + change?.topic : 'Show original review'
+                }
                 onClick={() => seek(i)}
               />
             ))}

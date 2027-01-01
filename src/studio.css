@@ -466,7 +466,6 @@
     @keyframes proof-in {
       from {
         transform: translateY(4px);
-        opacity: 0;
       }
     }
   }
