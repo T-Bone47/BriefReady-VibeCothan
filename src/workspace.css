@@ -153,7 +153,12 @@ header :focus-visible {
   }
   .original {
     top: calc(var(--head) + var(--rail));
-    max-height: max(545px, 100svh - var(--head) - var(--rail) - 10px);
+    /* Keep the page as the only scroll surface, even over the source. */
+    max-height: none;
+    overflow: clip;
+  }
+  .original:has(.source.long, .inspector) {
+    position: static;
   }
   html {
     scroll-padding-top: calc(var(--head) + var(--rail) + 12px);
@@ -164,9 +169,6 @@ header :focus-visible {
   .subbar,
   .original {
     position: static;
-  }
-  .original {
-    max-height: none;
   }
   html {
     scroll-padding-top: 12px;
@@ -707,14 +709,14 @@ footer .footerkeys {
 @media (min-width: 801px) and (max-height: 825px) {
   :root {
     --head: 66px;
-    --rail: 78px;
-    --foot: 52px;
+    --rail: clamp(64px, 100svh - 656px, 78px);
+    --foot: 48px;
   }
   .panel-title {
     min-height: 61px;
   }
   .group {
-    padding: 8px 0;
+    padding: 6px 0;
   }
   .source {
     margin-top: 18px;
@@ -725,7 +727,7 @@ footer .footerkeys {
   }
   .original,
   .result {
-    min-height: clamp(545px, 100svh - var(--head) - var(--rail) - var(--foot), 740px);
+    min-height: clamp(539px, 100svh - var(--head) - var(--rail) - var(--foot), 740px);
   }
   .meta,
   .result > .bottom {

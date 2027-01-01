@@ -75,6 +75,18 @@ try {
       await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       String(p.viewportSize().width),
     );
+  await p.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[1536, 743], [1280, 720], [1366, 768]]) {
+    await resize(width, height);
+    await fit();
+    assert(await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight),
+      `Unexpected page scroll on the initial review at ${width}x${height}`);
+  }
+  await resize(1280, 600);
+  await p.mouse.move(250, 300);
+  await p.mouse.wheel(0, 800);
+  await p.waitForFunction(() => scrollY > 0 && document.querySelector('footer').getBoundingClientRect().bottom <= innerHeight + 1);
+  await p.evaluate(() => window.scrollTo(0, 0));
   await resize(1366, 768);
   await snap('wide2');
   const initialReview = await txt();
