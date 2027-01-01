@@ -56,6 +56,13 @@ const deliver =
   /\b(?:(?:(?:cake|food|product|custom|catering|appointment|event|workshop|table|hotel|salon|customer|service|course|ticket|consultation|quote|job|donation|pre[- ]?order) )?(?:(?:order|enquiry|inquiry|reservation|booking|registration|request|contact|application|survey|sign[- ]?up|feedback|intake|enrollment|payment|checkout|subscription) )?form|(?:e-commerce |portfolio |bakery |business )?website|mobile app|web app|landing page|online store|portfolio site|website|dashboard|shopfront|brochure|logo design|logo|brand identity|branding kit|brand guidelines|brand kit|poster|flyer|pitch deck|presentation|illustration|chatbot|web site|storefront|app|site)\b/gi;
 const features =
   /\b(?:login|search|filters?|shopping cart|user accounts?|email notifications?|newsletter|catalogue|gallery|live chat|whatsapp|contact form|online booking|customer reviews|map|order tracking|sign[- ]?in|inventory management|csv export|pdf export|push notifications|offline mode|charts?|reports?|data export|analytics|product listings|discount codes)\b/gi;
+// Match the complete handoff, so a supplied design asset cannot become a build task.
+const asset = String.raw`(?:(?:the|all|our|final|product|written|existing|a|an) )*(?:copy|content|images?|assets?|text|photos?|logos?|pictures?|videos?|posters?|flyers?|brochures?|illustrations?|pitch decks?|presentations?)\b`;
+const handoff = new RegExp(
+  String.raw`\b(?:we|i|the client|client|our team)(?:['’]ll| will| shall| can| must| to| might| may)? (?:provide|send|supply|share|upload) ` +
+    asset + '(?:(?:, (?:and )?| and | & )' + asset + ')*',
+  'gi',
+);
 const owner =
   /\b(?:we|i|you|the client|client|our team|the team)(?:['’]ll| will| shall| can| must| to)? (?:provide|send|supply|write|handle|own|share|create|deliver|upload) (?:the |all |our |final |product |written )*(?:copy|content|images?|assets?|text|photos?|logo|pictures?|videos?)(?:(?:, | and | & )(?:the )?(?:copy|content|images?|assets?|text|photos?|logo|pictures?|videos?))*/gi;
 
@@ -101,6 +108,13 @@ export function evidence(
   );
   if (!ctx) return;
   const { part, start } = ctx;
+  if (c.topic === 'Deliverable') {
+    const supplied = [...part.matchAll(handoff)].find(
+      (m) => m.index! <= at - start && at - start + quote.length <= m.index! + m[0].length,
+    );
+    if (supplied)
+      return evidence(source, { topic: 'Content owner', quote: supplied[0] }, origin, start + supplied.index!);
+  }
   const correction = correctedLaunch(part);
   const corrected =
     correction &&
@@ -190,10 +204,13 @@ export function extract(source: string, origin: Fact['origin'] = 'Original'): Fa
       add('Data source');
     if (/\bchannels?\s*:/i.test(part)) add('Channels');
     if (/\b(?:platforms?)\s*:/i.test(part)) add('Platform');
+    const supplied = [...part.matchAll(handoff)];
     const nouns = [...part.matchAll(deliver)].filter(
       (m) =>
+        !supplied.some((s) => m.index! >= s.index! && m.index! < s.index! + s[0].length) &&
         !(
           /^logo$/i.test(m[0]) &&
+          !/\b(?:design|create|make|build|need|want)\s+(?:(?:a|an|the|new) )?(?:\w+ and )?$/i.test(part.slice(0, m.index)) &&
           /\b(?:provide|send|supply|upload|share|existing|our|use|have)\b/i.test(part.slice(0, m.index))
         ) &&
         (!/^form$/i.test(m[0]) || !/^\s+fields?\b/i.test(part.slice(m.index! + m[0].length))),
@@ -208,10 +225,9 @@ export function extract(source: string, origin: Fact['origin'] = 'Original'): Fa
       add(nested ? 'Features' : 'Deliverable', m[0], m.index);
     }
     if (
-      /\b(?:approve[ds]?|approval|only collect requests?|request only|confirm(?:s|ed)? (?:each |every |all )?(?:orders?|requests?|instantly|automatically)|reservations?|reserve[sd]? (?:a|the)|auto[- ]?confirm|staff (?:will )?confirm|manual confirmation)\b/i.test(
+      /\b(?:approve[ds]?|approval|only collect requests?|request only|confirm(?:s|ed)? (?:each |every |all )?(?:orders?|requests?|instantly|automatically)|reservations?(?!\s+forms?\b)|reserve[sd]? (?:a|the)|auto[- ]?confirm|staff (?:will )?confirm|manual confirmation)\b/i.test(
         part,
       ) &&
-      !/^.*\breservation form\b/i.test(part) &&
       !/\b(?:design|copy|content|logo|assets?) approval\b/i.test(part) &&
       !/\b(?:done when|complete when|ready when|acceptance criteria|sign[- ]off when)\b/i.test(part)
     )
@@ -222,7 +238,9 @@ export function extract(source: string, origin: Fact['origin'] = 'Original'): Fa
       )
     )
       add('Form fields');
-    scan('Content owner', owner);
+    for (const m of supplied) add('Content owner', m[0], m.index);
+    for (const m of part.matchAll(owner))
+      if (!supplied.some((s) => s.index === m.index)) add('Content owner', m[0], m.index);
     if (/\b(?:pages|screens|sections)\s*:/i.test(part)) add('Pages');
     else
       scan(

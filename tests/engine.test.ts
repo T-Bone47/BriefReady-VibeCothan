@@ -139,3 +139,34 @@ test('A conditional client answer stays out of deliverables', () => {
   assert.equal(suggestions[0].status, 'Unclear');
   assert.doesNotMatch(report(bakery.facts.concat(suggestions), []), /Stripe/);
 });
+
+test('Client assets stay out of the build list, including a proposed Gemini deliverable', () => {
+  const text = 'Create a registration form. We’ll supply the poster and photos. No card payments.';
+  const facts = extract(text);
+  assert.deepEqual(facts.filter(f => f.topic === 'Deliverable').map(f => f.quote), ['registration form']);
+  assert.match(report(facts, [], 'list'), /Check the content handoff: “We’ll supply the poster and photos”/);
+  assert.doesNotMatch(report(facts, [], 'list'), /Build the poster/);
+  const proposed = verify(text, { items: [{ topic: 'Deliverable', quote: 'poster' }] });
+  assert.equal(proposed[0]?.topic, 'Content owner');
+  assert.equal(proposed[0]?.quote, 'We’ll supply the poster and photos');
+});
+
+test('Separate design work from supplied assets in the same sentence', () => {
+  const text = 'We will send the brochure and photos for you to design a poster and logo.';
+  const facts = extract(text);
+  assert.deepEqual(facts.filter(f => f.topic === 'Deliverable').map(f => f.quote), ['poster', 'logo']);
+  assert.ok(facts.some(f => f.topic === 'Content owner' && f.quote === 'We will send the brochure and photos'));
+  assert.ok(extract('You must deliver a flyer.').some(f => f.topic === 'Deliverable'));
+  assert.ok(extract('We might supply the poster.').every(f => f.status !== 'Confirmed'));
+});
+
+test('Reservation form by itself is not approval, but explicit staff approval is preserved', () => {
+  assert.ok(!extract('Build a reservation form.').some(f => f.topic === 'Order confirmation'));
+  const facts = extract('Build a reservation form with staff approval.');
+  assert.ok(facts.some(f => f.topic === 'Order confirmation' && f.status === 'Confirmed'));
+});
+
+test('Reusing an existing logo does not add logo design to a website project', () => {
+  const facts = extract('Design a website using our existing logo.');
+  assert.deepEqual(facts.filter(f => f.topic === 'Deliverable').map(f => f.quote), ['website']);
+});
