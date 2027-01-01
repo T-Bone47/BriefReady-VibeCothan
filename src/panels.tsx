@@ -9,18 +9,26 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { type Fact, type Topic, readiness, key } from './engine';
+import { type Fact, type Topic, readiness, key, checklist } from './engine';
 import { type Project, type Selection, compare } from './review';
 import { storageKey, maxBackup, download, snapshot, restore } from './backup';
 
 export function Meter({ p, open }: { p: Project; open: () => void }) {
   const { resolved, decisions, percent } = readiness(p.facts);
   return (
-    <button className="meter" aria-label="Scope readiness" onClick={open}>
+    <button
+      className="meter"
+      aria-label="Scope readiness"
+      aria-describedby="meter-details"
+      onClick={open}
+    >
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <circle cx="18" cy="18" r="14" />
         <circle cx="18" cy="18" r="14" pathLength={100} strokeDasharray={percent + ' 100'} />
       </svg>
+      <small className="sr-only" id="meter-details">
+        {resolved.length} of {decisions.length} decisions resolved. Review remaining questions.
+      </small>
       <span>
         {resolved.length}/{decisions.length} <span>resolved</span>
       </span>
@@ -29,12 +37,18 @@ export function Meter({ p, open }: { p: Project; open: () => void }) {
   );
 }
 export function Breakdown({ p, ask }: { p: Project; ask: (t: Topic) => void }) {
-  const { percent, resolved, open, blockers, kind } = readiness(p.facts);
+  const { percent, resolved, open, blockers, kind, decisions } = readiness(p.facts);
   return (
     <>
-      <p className="score">
-        {percent}% <small>{kind} scope</small>
-      </p>
+      <div className="scope-score">
+        <p className="score">
+          {percent}% <small>{kind} scope</small>
+        </p>
+        <progress value={resolved.length} max={decisions.length} aria-label="Decisions resolved" />
+        <strong>
+          {resolved.length} of {decisions.length} decisions resolved
+        </strong>
+      </div>
       <p>
         {blockers.length
           ? 'Clarify ' +
@@ -46,16 +60,19 @@ export function Breakdown({ p, ask }: { p: Project; ask: (t: Topic) => void }) {
             ? 'A provisional estimate is possible. Settle the remaining details before sign-off.'
             : 'All tracked decisions are settled. Review the brief with your client.'}
       </p>
-      <small>
-        Each essential decision counts once. Extra unresolved topics also count until clarified.
-      </small>
+      <small>Each required topic counts once. Extra questions count until you resolve them.</small>
+      {!!open.length && <h3>Open questions · {open.length}</h3>}
       {open.map((q) => (
         <button key={q.topic} className="decision" onClick={() => ask(q.topic)}>
-          <strong>{q.topic}</strong>
-          <small>{q.impact}</small>
+          <span>
+            <strong>{q.topic}</strong>
+            {blockers.includes(q) && <em>Priority</em>}
+            <small>{q.text}</small>
+          </span>
           <ChevronRight />
         </button>
       ))}
+      {!!resolved.length && <h3>Resolved · {resolved.length}</h3>}
       {resolved.map((t) => (
         <div className="decision" key={t}>
           <Check />
@@ -65,34 +82,52 @@ export function Breakdown({ p, ask }: { p: Project; ask: (t: Topic) => void }) {
     </>
   );
 }
-export function Change({ p, f }: { p: Project; f: Fact }) {
-  const { after, change, removed, added } = compare(p, f);
+export function Change({
+  p,
+  f,
+  delta,
+}: {
+  p: Project;
+  f: Fact;
+  delta: ReturnType<typeof compare>;
+}) {
+  const { after, added, conflicts } = delta;
   if (f.status === 'Unclear') return null;
-  const rows = (facts: Fact[], changed: Fact[], before = false) =>
+  const rows = (facts: Fact[]) =>
     facts
       .filter((x) => x.topic === f.topic)
       .map((x) => (
-        <p key={key(x)} className={changed.includes(x) ? (before ? 'old' : 'fresh') : ''}>
-          {changed.includes(x) ? (before ? '− ' : '+ ') : ''}
-          {x.status === 'Excluded' ? 'Excluded · ' : ''}
-          {x.quote}
+        <p key={key(x)} className={added.includes(x) ? 'fresh' : ''}>
+          {x.status} · “{x.quote}”
         </p>
       ));
-  const previous = rows(p.facts, removed, true);
+  const previous = rows(p.facts);
   return (
-    <details className="change" open={removed.some((x) => x.status !== 'Unclear')}>
-      <summary>{change} · Before &amp; after</summary>
-      <div>
-        <section>
-          <small>Current</small>
-          {previous.length ? previous : <p>No prior evidence</p>}
-        </section>
-        <section>
-          <small>After acceptance</small>
-          {rows(after, added)}
-        </section>
+    <div className="comparison">
+      <div className="quote-diff">
+        <div>
+          <small>Before</small>
+          {previous.length ? previous : <p>No decision recorded</p>}
+        </div>
+        <div>
+          <small>Proposed · {f.status}</small>
+          <p>“{f.quote}”</p>
+        </div>
       </div>
-    </details>
+      <details className="change" open={conflicts}>
+        <summary>Preview brief and checklist</summary>
+        <div>
+          <section>
+            <small>After acceptance</small>
+            {rows(after)}
+            <small>Checklist</small>
+            {added.map((item) => (
+              <p key={key(item)}>{checklist(item)}</p>
+            ))}
+          </section>
+        </div>
+      </details>
+    </div>
   );
 }
 export function Recovery({
@@ -133,18 +168,20 @@ export function Recovery({
         setMessage('Private backup downloaded. Keep it separate from client files.');
       }
     } catch {
-      setMessage('Could not complete this action. Check storage access and the backup size or format.');
+      setMessage(
+        'Could not complete this action. Check storage access and the backup size or format.',
+      );
     }
   }
   return (
     <>
       <p>
-        Save one snapshot in this browser or take a private backup. Includes source messages, question
-        edits, checklist, notes and revision history. Undo resets on restore.
+        Save one snapshot in this browser or take a private backup. Includes source messages,
+        question edits, checklist, notes and revision history. Undo resets on restore.
       </p>
       <small>
-        Unencrypted. Anyone using this browser can open a saved copy. Only import files you trust. Limit
-        2 MB.
+        Unencrypted. Anyone using this browser can open a saved copy. Only import files you trust.
+        Limit 2 MB.
       </small>
       {pending ? (
         <>
@@ -167,7 +204,10 @@ export function Recovery({
           </p>
           <div className="bottom">
             <button onClick={() => setConfirm(undefined)}>Cancel</button>
-            <button className="primary" onClick={() => act(confirm === 'delete' ? 'delete' : 'save')}>
+            <button
+              className="primary"
+              onClick={() => act(confirm === 'delete' ? 'delete' : 'save')}
+            >
               {confirm === 'delete' ? 'Delete snapshot' : 'Overwrite snapshot'}
             </button>
           </div>
@@ -241,7 +281,15 @@ export const guide = [
     'Look for the launch date and the payment exclusion. Confirm what is still open before exporting.',
   ],
 ];
-export function Guide({ index, next, exit }: { index: number; next: () => void; exit: () => void }) {
+export function Guide({
+  index,
+  next,
+  exit,
+}: {
+  index: number;
+  next: () => void;
+  exit: () => void;
+}) {
   return (
     <aside className="guide">
       <div>

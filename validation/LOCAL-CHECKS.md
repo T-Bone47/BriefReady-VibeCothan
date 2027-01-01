@@ -1,5 +1,11 @@
 # Vibe Cothan local checks
 
+## Review and export follow-up
+
+The frontend update passed 130 Node tests and 300 authored regression cases. The production preview passed the 16-width browser run, including keyboard access, reduced motion, client-only exports and a simulated provider failure.
+
+After building, run `node validation/interactions.mjs` with the browser dependencies installed under `validation`. It checks question navigation, reordering, copy feedback, deadline comparison, acceptance, Undo, project naming and PDF downloads. It simulates a decoder failure and a stalled render separately and checks that retry works. The optional `--live` flag runs only the ordinary workflows on the Vibe Cothan site. These automated runs are separate from independent freelancer walkthroughs.
+
 ## What ran
 
 - The workspace pass exercised keyboard action search, empty results, arrow navigation, opening a tab, the highlighter toggle, exact message text, all seven example choices and the visible mobile tour label. The layout uses self-hosted Inter and Lora and two generated illustrations. The bakery artwork is specific to the sample.

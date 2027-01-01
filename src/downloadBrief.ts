@@ -1,21 +1,11 @@
 /// <reference types="vite/client" />
 import css from './document.css?inline';
-import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import lora from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?inline';
+import lora from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?inline';
 import { pdfDocument, type TextLine } from './pdf';
 
 const sizes = { A4: [595.28, 841.89], Letter: [612, 792] } as const;
 export type Paper = keyof typeof sizes;
-
-async function font(url: string) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Font unavailable');
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += 8192)
-    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return 'url(data:font/woff2;base64,' + btoa(binary) + ') format("woff2")';
-}
 
 // Measure the real line boxes, including wrapped requests, rather than
 // approximating a line by character count or reflowing it in the PDF.
@@ -138,18 +128,33 @@ async function render(canvas: HTMLCanvasElement, source: string, width: number, 
   ctx.drawImage(image, 0, 0);
   // Some browsers can decode a foreignObject but paint an empty page.
   // Check the horizontal rule under the masthead before offering the file.
-  const strip = ctx.getImageData(Math.floor(canvas.width / 2), 0, 1, Math.floor(canvas.height * 0.12));
-  if (!strip.data.some((value, i) => i % 4 === 0 && value < 150)) throw new Error('Missing masthead');
+  const strip = ctx.getImageData(
+    Math.floor(canvas.width / 2),
+    0,
+    1,
+    Math.floor(canvas.height * 0.12),
+  );
+  if (!strip.data.some((value, i) => i % 4 === 0 && value < 150))
+    throw new Error('Missing masthead');
 }
 
 // Only the client-safe document is cloned. The renderer never reads the
 // workspace, private proposals, review history or editable question drafts.
-export async function createBriefPdf(copy: HTMLElement, paper: Paper) {
+export async function createBriefPdf(
+  copy: HTMLElement,
+  paper: Paper,
+  signal: AbortSignal,
+  progress: (message: string) => void,
+  scale: 2 | 3 = 3,
+) {
+  signal.throwIfAborted();
   const [ptWidth, ptHeight] = sizes[paper];
   const width = Math.round((ptWidth * 96) / 72),
     height = Math.round((ptHeight * 96) / 72);
   copy.normalize();
-  const [sans, serif] = await Promise.all([font(inter), font(lora)]);
+  // Export fonts travel with the lazy PDF chunk, independent of unrelated network requests.
+  const sans = 'url(' + inter + ') format("woff2")';
+  const serif = 'url(' + lora + ') format("woff2")';
   const style = document.createElement('style');
   style.textContent = `
     @font-face{font-family:Inter;src:${sans};font-weight:100 900}
@@ -159,7 +164,8 @@ export async function createBriefPdf(copy: HTMLElement, paper: Paper) {
     .printing{--serif:Lora,Georgia,serif;display:block;overflow-wrap:anywhere;width:${width}px}
     ${css}`;
   const host = document.createElement('div');
-  host.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1';
+  host.style.cssText =
+    'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1';
   host.setAttribute('aria-hidden', 'true');
   const root = host.attachShadow({ mode: 'closed' });
   const frame = document.createElement('div');
@@ -168,12 +174,18 @@ export async function createBriefPdf(copy: HTMLElement, paper: Paper) {
   root.append(style, frame);
   document.body.append(host);
   const canvas = document.createElement('canvas');
-  canvas.width = width * 3;
-  canvas.height = height * 3;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const release = () => {
+    host.remove();
+    canvas.width = canvas.height = 0;
+  };
+  signal.addEventListener('abort', release, { once: true });
   try {
     // Trigger layout before waiting for the isolated font faces.
     copy.getBoundingClientRect();
-    await document.fonts.ready;
+    await Promise.all([document.fonts.load('14px Inter'), document.fonts.load('18px Lora')]);
+    signal.throwIfAborted();
     const lines = textLines(copy);
     const pages = paginate(copy, height, lines);
     const xml = new XMLSerializer();
@@ -187,7 +199,8 @@ export async function createBriefPdf(copy: HTMLElement, paper: Paper) {
       markup +
       '</div></div>';
     const pdf = pdfDocument(ptWidth, ptHeight);
-    for (const { header, start, end } of pages) {
+    for (const [i, { header, start, end }] of pages.entries()) {
+      progress('Rendering page ' + (i + 1) + ' of ' + pages.length);
       const content =
         '<div xmlns="http://www.w3.org/1999/xhtml">' +
         xml.serializeToString(style) +
@@ -195,14 +208,16 @@ export async function createBriefPdf(copy: HTMLElement, paper: Paper) {
         segment(start, end) +
         '</div>';
       await render(canvas, content, width, height);
+      signal.throwIfAborted();
       const onPage = lines
         .filter((l) => l.top < header || (l.top >= start && l.top < end))
         .map((l) => ({ ...l, top: l.top < header ? l.top : l.top - start + header }));
       await pdf.add(canvas, onPage, width);
+      signal.throwIfAborted();
     }
     return pdf.finish();
   } finally {
-    host.remove();
-    canvas.width = canvas.height = 0;
+    signal.removeEventListener('abort', release);
+    release();
   }
 }

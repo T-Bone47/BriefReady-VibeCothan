@@ -1,0 +1,346 @@
+@media screen {
+  .scope-score {
+    padding: 16px 18px;
+    background: var(--pale);
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  .scope-score progress,
+  .review-progress progress {
+    display: block;
+    width: 100%;
+    height: 5px;
+    background: #d7e0f3;
+    border: 0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 12px 0;
+    accent-color: var(--blue);
+  }
+  :is(.scope-score, .review-progress) progress::-webkit-progress-bar {
+    background: #d7e0f3;
+  }
+  :is(.scope-score, .review-progress) progress::-webkit-progress-value {
+    background: var(--blue);
+    border-radius: 5px;
+  }
+  .modal:has(.scope-score) {
+    gap: 12px;
+  }
+  .modal:has(.scope-score) h3 {
+    margin-top: 8px;
+    font: 600 18px var(--serif);
+  }
+  .modal .decision {
+    text-align: left;
+    padding: 12px 4px;
+    margin: -5px 0;
+  }
+  .modal .decision span {
+    flex: 1;
+  }
+  .modal .decision small {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    color: var(--dim);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .decision em {
+    display: inline-block;
+    font:
+      600 11px Inter,
+      sans-serif;
+    color: #815100;
+    background: var(--unknown-bg);
+    padding: 3px 6px;
+    border-radius: 5px;
+    margin-left: 8px;
+  }
+  button.decision:is(:hover, :focus-visible) {
+    background: var(--pale);
+  }
+  .modal div.decision svg {
+    color: var(--yes);
+  }
+  .review-progress {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 10px 0 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .review-progress > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    align-items: baseline;
+  }
+  .review-progress strong {
+    font-size: 15px;
+    color: var(--blue);
+  }
+  .review-progress strong span,
+  .review-progress small {
+    color: var(--dim);
+    font-size: 13px;
+  }
+  .review-progress progress {
+    grid-column: 1/-1;
+    margin: 10px 0 0;
+    height: 4px;
+  }
+  .accepted-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--yes);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .accepted-label svg,
+  .use-name svg,
+  .review-progress button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .review-progress button {
+    gap: 4px;
+    min-height: 42px;
+  }
+  dialog:has(.review-progress) {
+    scroll-padding-block: 104px 15px;
+  }
+  .candidate {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    scroll-margin-top: 10px;
+  }
+  .candidate:focus-visible {
+    outline-offset: 5px;
+    border-radius: 4px;
+  }
+  .comparison .change p + small {
+    display: block;
+    margin-top: 10px;
+  }
+  .candidate .line {
+    flex-wrap: wrap;
+  }
+  .candidate > small {
+    line-height: 1.5;
+  }
+  .quote-diff {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .quote-diff > div {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--canvas);
+  }
+  .quote-diff > div:last-child {
+    color: #0d6248;
+    background: #e7f6f0;
+  }
+  .quote-diff small {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    padding-bottom: 3px;
+  }
+  .quote-diff p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .quote-diff > div:last-child p {
+    font-weight: 600;
+  }
+  .comparison .change {
+    margin: 4px 0 0;
+  }
+  .comparison .change summary {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .comparison .change > div {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 4px 0;
+  }
+  .name-field {
+    position: relative;
+  }
+  .modal .name-field:has(.use-name) input {
+    padding-right: 46px;
+    text-overflow: ellipsis;
+  }
+  .name-field:has(.use-name) input::placeholder {
+    color: var(--blue);
+    opacity: 1;
+  }
+  .modal .use-name {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    justify-content: center;
+    color: var(--blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  .use-name:hover {
+    background: var(--pale);
+  }
+  .pdf-action {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .pdf-state,
+  .pdf-error {
+    max-width: 230px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .pdf-state:empty {
+    display: none;
+  }
+  .modal .pdf-state[role='status'] {
+    color: var(--dim);
+  }
+  .pdf-state a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .pdf-error {
+    color: #982916;
+  }
+  .pdf-error button {
+    display: inline;
+    min-height: 32px;
+  }
+  .toast {
+    padding: 7px 14px;
+    bottom: 12px;
+    min-height: 38px;
+    font-size: 13px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  .toast button {
+    color: white;
+    pointer-events: auto;
+    min-height: 34px;
+    font-weight: 650;
+    padding: 0 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .toast button:focus-visible {
+    outline-color: white;
+  }
+  .question:has(.impactDetails) .questionTopic {
+    font-weight: 700;
+  }
+}
+@media screen and (max-width: 800px) {
+  .toast {
+    top: auto;
+    bottom: calc(var(--dock) + 73px);
+  }
+  .result:not(.ask) > .bottom,
+  .result:has(.impactDetails) > .bottom {
+    position: static;
+  }
+  .result .impactDetails textarea,
+  .modal textarea,
+  .modal input:not([type='checkbox']) {
+    font-size: 16px;
+  }
+  .question,
+  .impactDetails textarea {
+    scroll-margin-block: 10px;
+  }
+  .question:has(.impactDetails) {
+    scroll-margin-top: 0;
+  }
+  .result .rank {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .impactDetails button,
+  .candidate button {
+    min-height: 44px;
+  }
+  .result > .bottom {
+    box-shadow: 0 -5px 12px #14264006;
+  }
+}
+@media screen and (max-width: 480px) {
+  .quote-diff {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .quote-diff > div {
+    padding: 8px 10px;
+  }
+  .quote-diff small {
+    display: inline;
+    margin-right: 8px;
+  }
+  .quote-diff p {
+    display: inline;
+  }
+  .modal .review-progress small {
+    width: 100%;
+    font-size: 12px;
+  }
+  .accepted-label {
+    font-size: 12px;
+  }
+}
+@media screen and (max-height: 560px) {
+  .review-progress,
+  .result > .bottom {
+    position: static;
+  }
+  dialog:has(.review-progress) {
+    scroll-padding-block: 10px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .accepted-label,
+  .impactDetails,
+  .inspector {
+    animation: show-detail 160ms ease-out;
+  }
+  .review-progress progress::-webkit-progress-value {
+    transition: width 220ms ease-out;
+  }
+  .rank {
+    transition:
+      background-color 140ms,
+      color 140ms;
+  }
+  @keyframes show-detail {
+    from {
+      opacity: 0.4;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

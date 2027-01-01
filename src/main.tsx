@@ -50,6 +50,8 @@ import {
   type Topic,
   topics,
   questions,
+  readiness,
+  extract,
   key,
   evidence,
   report,
@@ -59,10 +61,20 @@ import {
   display,
   wordings,
 } from './engine';
-import { type Project, project, selection, update, compare, pending, protectedReason } from './review';
+import {
+  type Project,
+  project,
+  selection,
+  update,
+  compare,
+  pending,
+  protectedReason,
+} from './review';
 import { examples } from './examples';
 import { Meter, Breakdown, Recovery, Change, Guide } from './panels';
 import { ClientDocument } from './ClientDocument';
+import { PdfControls } from './PdfControls';
+import { projectName } from './projectName';
 import { download } from './backup';
 import { handoffText } from './handoff';
 import './style.css';
@@ -70,6 +82,7 @@ import './scope.css';
 import './workspace.css';
 import './studio.css';
 import './document.css';
+import './interaction.css';
 import { Proof, ReplyPreview, Trace } from './studio';
 import { QuickActions } from './actions';
 
@@ -256,7 +269,9 @@ function Review({
               <button
                 className="group-title"
                 aria-expanded={!closed}
-                onClick={() => fold(closed ? folded.filter((s) => s !== group) : [...folded, group])}
+                onClick={() =>
+                  fold(closed ? folded.filter((s) => s !== group) : [...folded, group])
+                }
               >
                 <Mark status={group} />
                 {group}
@@ -307,6 +322,47 @@ function Review({
     </div>
   );
 }
+function ReviewProgress({
+  p,
+  previous,
+  topic,
+  undo,
+}: {
+  p: Project;
+  previous?: Project;
+  topic?: Topic;
+  undo: () => void;
+}) {
+  const now = readiness(p.facts);
+  const before = previous && readiness(previous.facts);
+  const tasks = reviewed(p.facts).length;
+  return (
+    <section className="review-progress" aria-label="Review progress">
+      <div role="status" aria-atomic="true">
+        <strong>
+          {before && before.percent !== now.percent && <span>{before.percent}% → </span>}
+          {now.percent}% ready
+        </strong>
+        <small>
+          {now.open.length} open · {tasks} checklist {tasks === 1 ? 'item' : 'items'}
+        </small>
+        {topic && (
+          <span className="accepted-label" key={p.log.length}>
+            <Check />
+            {topic} updated
+          </span>
+        )}
+      </div>
+      {previous && (
+        <button className="link" onClick={undo}>
+          <Undo2 />
+          Undo
+        </button>
+      )}
+      <progress aria-label="Scope readiness" value={now.percent} max={100} />
+    </section>
+  );
+}
 function CandidateRow({
   p,
   f,
@@ -321,22 +377,22 @@ function CandidateRow({
   const delta = compare(p, f);
   const [confirm, setConfirm] = useState(false);
   useEffect(() => setConfirm(false), [p]);
-  const before = questions(p.facts).some((q) => q.topic === f.topic);
-  const resolves = before && !questions(delta.after).some((q) => q.topic === f.topic);
+  const before = readiness(p.facts);
+  const after = readiness(delta.after);
   return (
-    <div className="candidate">
+    <div className="candidate" tabIndex={-1} aria-label={f.topic} role="group">
       <div className="line">
-        <b>{f.topic}</b> <span className="dim">{f.status}</span>
+        <b>{f.topic}</b>
+        {f.status !== 'Unclear' && after.percent !== before.percent && (
+          <span className="dim">If accepted · {after.percent}% ready</span>
+        )}
       </div>
-      <p>“{f.quote}”</p>
-      <Change p={p} f={f} />
+      {f.status === 'Unclear' && <p>“{f.quote}”</p>}
+      <Change p={p} f={f} delta={delta} />
       {delta.conflicts && (
         <p className="alert">This changes a previous agreement. Check both versions first.</p>
       )}
-      <small>
-        {resolves ? 'Resolves this question. ' : ''}
-        {f.status === 'Unclear' ? 'Still unclear. Ask for a direct answer.' : checklist(f)}
-      </small>
+      {f.status === 'Unclear' && <small>Still unclear. Ask for a direct answer.</small>}
       <div className="cluster">
         {f.status !== 'Unclear' && (
           <button
@@ -358,7 +414,7 @@ function CandidateRow({
       </div>
       {confirm && (
         <p className="alert">
-          This changes the earlier agreement. Confirm only if the client explicitly replaced it.
+          Confirm only if the client explicitly replaced the earlier decision.
         </p>
       )}
     </div>
@@ -375,6 +431,7 @@ function Deliver({
   toggle,
   ask,
   copy,
+  copied,
 }: {
   p: Project;
   edit: (t: Topic, f?: Fact) => void;
@@ -383,6 +440,7 @@ function Deliver({
   toggle: (id: string) => void;
   ask: (t: Topic) => void;
   copy: CopyFn;
+  copied: boolean;
 }) {
   const active = reviewed(p.facts);
   const qs = questions(p.facts);
@@ -429,7 +487,11 @@ function Deliver({
               <button className="link" onClick={() => ask(q.topic)}>
                 {q.topic}
               </button>
-              <button className="icon" aria-label={'Suggest ' + q.topic} onClick={() => edit(q.topic)}>
+              <button
+                className="icon"
+                aria-label={'Suggest ' + q.topic}
+                onClick={() => edit(q.topic)}
+              >
                 <Plus />
               </button>
             </div>
@@ -472,9 +534,22 @@ function Deliver({
           ))
         )}
         {active.length > 0 && (
-          <button className="link" onClick={() => copy(report(p.facts, p.checked, 'list'), 'Checklist')}>
-            <Copy />
-            Copy checklist
+          <button
+            className="link"
+            aria-label="Copy checklist"
+            onClick={() => copy(report(p.facts, p.checked, 'list'), 'Checklist')}
+          >
+            {copied ? (
+              <>
+                <Check />
+                Copied
+              </>
+            ) : (
+              <>
+                <Copy />
+                Copy checklist
+              </>
+            )}
           </button>
         )}
       </section>
@@ -484,51 +559,9 @@ function Deliver({
 function App() {
   const [blueprint, setBlueprint] = useState(true);
   const [paper, setPaper] = useState<import('./downloadBrief').Paper>('A4');
-  const [makingPdf, setMakingPdf] = useState(false);
-  async function saveBrief() {
-    if (makingPdf) return;
-    setMakingPdf(true);
-    warn('');
-    try {
-      const sheet = document
-        .querySelector<HTMLElement>('.printing .client-sheet')!
-        .cloneNode(true) as HTMLElement;
-      const { createBriefPdf } = await import('./downloadBrief');
-      const blob = await createBriefPdf(sheet, paper);
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      const title = p.name.replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '');
-      link.download = (title || 'BriefReady') + '-project-brief.pdf';
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-      say('PDF download started');
-    } catch {
-      warn('Could not create the PDF. Try again or use your browser’s Print command to save the brief.');
-    } finally {
-      setMakingPdf(false);
-    }
-  }
-  const pdfControls = (
-    <div className="pdf-controls">
-      <select
-        aria-label="PDF paper size"
-        value={paper}
-        disabled={makingPdf}
-        onChange={(e) => setPaper(e.target.value === 'Letter' ? 'Letter' : 'A4')}
-      >
-        <option>A4</option>
-        <option>Letter</option>
-      </select>
-      <button className="primary" disabled={makingPdf} aria-busy={makingPdf} onClick={saveBrief}>
-        {makingPdf ? <LoaderCircle className="spin" /> : <Download />}
-        {makingPdf ? 'Preparing…' : 'Download PDF'}
-      </button>
-    </div>
-  );
   const [highlighted, showHighlights] = useState(true);
   const [p, set] = useState(() => project(examples[0].name, examples[0].text));
+  const pdfControls = <PdfControls title={p.name} paper={paper} setPaper={setPaper} />;
   const [tour, setTour] = useState<number>();
   const [back, remember] = useState<Project[]>([]);
   const [tab, step] = useState<Step>('Review');
@@ -538,10 +571,29 @@ function App() {
   const [topic, setTopic] = useState<Topic>('Other');
   const [draft, type] = useState('');
   const [title, name] = useState('');
+  const [suggested, suggest] = useState('');
+  useEffect(() => {
+    if (modal !== 'request' || title.trim() || !draft.trim()) {
+      suggest('');
+      return;
+    }
+    const timer = setTimeout(() => suggest(projectName(extract(draft.trim()))), 220);
+    return () => clearTimeout(timer);
+  }, [modal, title, draft]);
   const [qs, choose] = useState(() => selection(p));
   const [expanded, expand] = useState<Topic>();
   const [review, setReview] = useState<Fact[] | null>(null);
-  const [notice, say] = useState('');
+  const [feedback, setFeedback] = useState<{ text: string; undo: boolean }>();
+  const notice = feedback?.text;
+  function say(text: string, undo = false) {
+    setFeedback({ text, undo });
+  }
+  const [accepted, setAccepted] = useState<{
+    fact: Fact;
+    index: number;
+    prior: Project;
+    selection: typeof qs;
+  }>();
   const [error, warn] = useState('');
   const [busy, loading] = useState(false);
   const [offset, locate] = useState(-1);
@@ -578,10 +630,10 @@ function App() {
   const [rename, setRename] = useState('');
   const [originalEdit, setOriginalEdit] = useState<Fact>();
   useEffect(() => {
-    if (!notice) return;
-    const t = setTimeout(() => say(''), 3000);
+    if (!feedback) return;
+    const t = setTimeout(() => setFeedback(undefined), feedback.undo ? 6000 : 2400);
     return () => clearTimeout(t);
-  }, [notice]);
+  }, [feedback]);
   function go(next: Step) {
     hover(undefined);
     step(next);
@@ -593,6 +645,7 @@ function App() {
     });
   }
   function close() {
+    setAccepted(undefined);
     cancel.current?.abort();
     cancel.current = undefined;
     loading(false);
@@ -633,6 +686,7 @@ function App() {
     }
     set(next);
     setTour(undefined);
+    setFeedback(undefined);
     showHighlights(true);
     remember([]);
     choose(selection(next));
@@ -655,7 +709,11 @@ function App() {
   function question(t: Topic) {
     go('Questions');
     expand(t);
-    requestAnimationFrame(() => document.getElementById('q-' + t)?.scrollIntoView({ block: 'center' }));
+    requestAnimationFrame(() => {
+      const row = document.getElementById('q-' + t);
+      row?.querySelector<HTMLButtonElement>('.questionText')?.focus({ preventScroll: true });
+      row?.scrollIntoView({ block: 'start' });
+    });
   }
   function dismissEvidence() {
     select(undefined);
@@ -699,10 +757,35 @@ function App() {
     setTopic('Other');
     show('source');
   }
+  function followReview(index: number) {
+    requestAnimationFrame(() => {
+      const rows = document.querySelectorAll<HTMLElement>('dialog .candidate');
+      const next =
+        rows[Math.min(index, rows.length - 1)] ??
+        document.querySelector<HTMLElement>('dialog .bottom .primary');
+      next?.focus({ preventScroll: true });
+      next?.scrollIntoView({ block: 'start' });
+    });
+  }
   function accept(f: Fact) {
+    const index = review?.indexOf(f) ?? -1;
+    if (index >= 0) {
+      setAccepted({ fact: f, index, prior: p, selection: qs });
+      followReview(index);
+    }
     save(update(p, f));
     setReview((rows) => rows?.filter((x) => x !== f) ?? null);
-    say('Updated ' + f.topic.toLowerCase() + '. Undo is available.');
+    setFeedback(undefined);
+  }
+  function undoAcceptance() {
+    if (!accepted || !review || accepted.prior !== back[0]) return;
+    const rows = [...review];
+    rows.splice(accepted.index, 0, accepted.fact);
+    setReview(rows);
+    undo();
+    choose(accepted.selection);
+    followReview(accepted.index);
+    setAccepted(undefined);
   }
   async function copy(text: string, label: string) {
     try {
@@ -800,7 +883,13 @@ function App() {
           aria-current={tab === s ? 'step' : undefined}
           onClick={() => go(s)}
         >
-          {s === 'Review' ? <ClipboardCheck /> : s === 'Questions' ? <MessagesSquare /> : <FileText />}
+          {s === 'Review' ? (
+            <ClipboardCheck />
+          ) : s === 'Questions' ? (
+            <MessagesSquare />
+          ) : (
+            <FileText />
+          )}
           {s}
           {s === 'Questions' && all.length > 0 && <span className="count">{all.length}</span>}
         </button>
@@ -827,9 +916,28 @@ function App() {
     }
   };
   function reorder(i: number, j: number) {
+    const positions = Array.from(document.querySelectorAll<HTMLElement>('.result .question')).map(
+      (row) => ({ row, top: row.getBoundingClientRect().top }),
+    );
     const next = [...qs.order];
     [next[i], next[j]] = [next[j], next[i]];
     choose({ ...qs, order: next });
+    requestAnimationFrame(() => {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        for (const { row, top } of positions) {
+          const y = top - row.getBoundingClientRect().top;
+          if (y)
+            row.animate(
+              [{ transform: 'translateY(' + y + 'px)' }, { transform: 'translateY(0)' }],
+              { duration: 200, easing: 'ease-out' },
+            );
+        }
+      }
+      document
+        .getElementById('q-' + next[j])
+        ?.querySelector('.cluster')
+        ?.scrollIntoView({ block: 'nearest' });
+    });
   }
   return (
     <>
@@ -863,14 +971,28 @@ function App() {
                 <Plus />
                 New request
               </button>
-              <button className="primary topcopy" onClick={copyBrief}>
-                {notice === 'Brief copied' ? <Check /> : <Copy />} Copy brief
+              <button className="primary topcopy" aria-label="Copy brief" onClick={copyBrief}>
+                {notice === 'Brief copied' ? (
+                  <>
+                    <Check />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy />
+                    Copy brief
+                  </>
+                )}
               </button>
             </div>
           </div>
         </header>
         <div className="subbar">
-          <button className="project" title="Browse sample requests" onClick={() => show('samples')}>
+          <button
+            className="project"
+            title="Browse sample requests"
+            onClick={() => show('samples')}
+          >
             <span>{p.name}</span>
             <ChevronDown />
             {current && <small>Example</small>}
@@ -914,7 +1036,9 @@ function App() {
             </button>
           </div>
         </div>
-        {tour !== undefined && <Guide index={tour} next={nextTour} exit={() => setTour(undefined)} />}
+        {tour !== undefined && (
+          <Guide index={tour} next={nextTour} exit={() => setTour(undefined)} />
+        )}
         <main className={'workspace ' + (tab === 'Review' ? '' : 'later')}>
           <article
             className={
@@ -981,7 +1105,12 @@ function App() {
               {tourButton}
             </div>
             {focus && (
-              <aside className="inspector" id="inspector" tabIndex={-1} aria-label="Evidence details">
+              <aside
+                className="inspector"
+                id="inspector"
+                tabIndex={-1}
+                aria-label="Evidence details"
+              >
                 <div className="line">
                   <strong>{focus.topic}</strong>
                   <button className="icon" aria-label="Close evidence" onClick={dismissEvidence}>
@@ -992,7 +1121,8 @@ function App() {
                   <Mark status={focus.status} />
                   {focus.status}{' '}
                   <span className="dim">
-                    · {focus.origin} · Characters {focus.start + 1}–{focus.start + focus.quote.length}
+                    · {focus.origin} · Characters {focus.start + 1}–
+                    {focus.start + focus.quote.length}
                   </span>
                 </p>
                 <blockquote>“{focus.quote}”</blockquote>
@@ -1033,7 +1163,7 @@ function App() {
                         facts: p.facts.filter((f) => f !== focus),
                         log: ['Removed “' + focus.quote + '”', ...p.log],
                       });
-                      say('Finding removed. Undo is available.');
+                      say('Finding removed', true);
                     }}
                   >
                     <Trash2 />
@@ -1046,7 +1176,9 @@ function App() {
               (blueprint ? (
                 <Proof
                   p={p}
-                  play={current && !p.log.length && tour === undefined ? () => show('proof') : undefined}
+                  play={
+                    current && !p.log.length && tour === undefined ? () => show('proof') : undefined
+                  }
                   inspect={() => show('readiness')}
                 />
               ) : (
@@ -1063,7 +1195,11 @@ function App() {
               </button>
             </div>
           </article>
-          <article className={tab === 'Questions' ? 'result ask' : 'result'} tabIndex={-1} ref={direct}>
+          <article
+            className={tab === 'Questions' ? 'result ask' : 'result'}
+            tabIndex={-1}
+            ref={direct}
+          >
             {tab === 'Review' && (
               <>
                 <div className="line panel-title">
@@ -1210,7 +1346,10 @@ function App() {
                               <ArrowUp />
                               Move up
                             </button>
-                            <button disabled={i === order.length - 1} onClick={() => reorder(i, i + 1)}>
+                            <button
+                              disabled={i === order.length - 1}
+                              onClick={() => reorder(i, i + 1)}
+                            >
                               <ArrowDown />
                               Move down
                             </button>
@@ -1228,11 +1367,21 @@ function App() {
                   {order.length > 0 ? (
                     <button
                       className="primary"
+                      aria-label="Copy questions"
                       disabled={!canSend}
                       onClick={() => copy(outgoing, 'Questions')}
                     >
-                      <Copy />
-                      Copy questions
+                      {notice === 'Questions copied' ? (
+                        <>
+                          <Check />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy />
+                          Copy questions
+                        </>
+                      )}
                     </button>
                   ) : (
                     <button className="primary" onClick={() => go('Brief')}>
@@ -1269,15 +1418,25 @@ function App() {
                   }
                   ask={question}
                   copy={copy}
+                  copied={notice === 'Checklist copied'}
                 />
                 <div className="bottom">
                   <button onClick={() => show('export')}>
                     <Download />
                     Export
                   </button>
-                  <button className="primary" onClick={copyBrief}>
-                    <Copy />
-                    Copy brief
+                  <button className="primary" aria-label="Copy brief" onClick={copyBrief}>
+                    {notice === 'Brief copied' ? (
+                      <>
+                        <Check />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy />
+                        Copy brief
+                      </>
+                    )}
                   </button>
                 </div>
               </>
@@ -1400,7 +1559,11 @@ function App() {
                       icon: <ListChecks />,
                       run: () => show('readiness'),
                     },
-                    { name: 'Add client reply', icon: <MessageSquareReply />, run: () => show('reply') },
+                    {
+                      name: 'Add client reply',
+                      icon: <MessageSquareReply />,
+                      run: () => show('reply'),
+                    },
                     {
                       name: 'Copy brief',
                       icon: <Copy />,
@@ -1465,18 +1628,36 @@ function App() {
                   }}
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (draft.trim()) openProject(project(title.trim() || 'My project', draft.trim()));
+                    if (!draft.trim()) return;
+                    const next = project(title.trim(), draft.trim());
+                    openProject({ ...next, name: next.name || projectName(next.facts) });
                   }}
                 >
-                  <label>
-                    Project name (optional)
-                    <input
-                      maxLength={70}
-                      placeholder="My project"
-                      value={title}
-                      onChange={(e) => name(e.target.value)}
-                    />
-                  </label>
+                  <div className="name-field">
+                    <label>
+                      Project name (optional)
+                      <input
+                        maxLength={70}
+                        placeholder={suggested || 'Auto-name from the client message'}
+                        value={title}
+                        onChange={(e) => name(e.target.value)}
+                      />
+                    </label>
+                    {suggested && suggested !== 'Untitled project' && (
+                      <button
+                        type="button"
+                        className="use-name"
+                        aria-label="Edit suggested name"
+                        title="Edit suggested name"
+                        onClick={(e) => {
+                          name(suggested);
+                          e.currentTarget.form?.querySelector('input')?.focus();
+                        }}
+                      >
+                        <Pencil />
+                      </button>
+                    )}
+                  </div>
                   <label>
                     Client message
                     <textarea
@@ -1574,6 +1755,7 @@ function App() {
                           onClick={() => {
                             accept(manual);
                             close();
+                            say('Evidence added', true);
                           }}
                         >
                           Add quote
@@ -1590,8 +1772,8 @@ function App() {
                   {originalEdit && (
                     <>
                       <small>
-                        Choose a source-backed phrasing for the brief. Custom text stays private until
-                        the client confirms it.
+                        Choose a source-backed phrasing for the brief. Custom text stays private
+                        until the client confirms it.
                       </small>
                       <blockquote>{originalEdit.source}</blockquote>
                       <div className="cluster">
@@ -1646,6 +1828,7 @@ function App() {
                             log: ['Removed “' + originalEdit.quote + '”', ...p.log],
                           });
                           close();
+                          say('Finding removed', true);
                         }}
                       >
                         <Trash2 />
@@ -1671,7 +1854,7 @@ function App() {
                             log: ['Updated wording for ' + topic, ...p.log],
                           });
                           close();
-                          say('Brief updated');
+                          say('Brief updated', true);
                         }}
                       >
                         Apply to brief
@@ -1694,7 +1877,7 @@ function App() {
                           });
                           close();
                           go('Brief');
-                          say('Private proposals updated');
+                          say('Private proposal updated', true);
                         }}
                       >
                         {draft.trim() ? 'Save proposal' : 'Remove proposal'}
@@ -1739,7 +1922,8 @@ function App() {
                       <blockquote>{draft}</blockquote>
                       {review.length === 0 && (
                         <p>
-                          No pending suggestions. You can select any missed detail in the reply yourself.
+                          No pending suggestions. You can select any missed detail in the reply
+                          yourself.
                         </p>
                       )}
                       <div className="cluster">
@@ -1747,7 +1931,14 @@ function App() {
                           <Highlighter />
                           Select quote
                         </button>
-                        <button onClick={() => setReview(null)}>Edit reply</button>
+                        <button
+                          onClick={() => {
+                            setAccepted(undefined);
+                            setReview(null);
+                          }}
+                        >
+                          Edit reply
+                        </button>
                       </div>
                     </>
                   )}
@@ -1759,13 +1950,13 @@ function App() {
                     <b>Local analysis by default</b>
                   </p>
                   <p>
-                    No client text leaves your browser during local review. You can add missed quotes
-                    manually.
+                    No client text leaves your browser during local review. You can add missed
+                    quotes manually.
                   </p>
                   <p>
-                    For a second opinion, send just the original message to Google Gemini through our
-                    server. Remove personal or confidential information first. Review each suggestion
-                    before adding it.
+                    For a second opinion, send just the original message to Google Gemini through
+                    our server. Remove personal or confidential information first. Review each
+                    suggestion before adding it.
                   </p>
                   {review === null ? (
                     <button className="primary" disabled={busy} onClick={ai}>
@@ -1777,15 +1968,24 @@ function App() {
                   )}
                 </>
               )}
-              {review !== null && (
+              {review !== null && (modal === 'ai' || modal === 'reply') && (
                 <>
+                  <ReviewProgress
+                    p={p}
+                    previous={accepted?.prior}
+                    topic={accepted?.fact.topic}
+                    undo={undoAcceptance}
+                  />
                   {review.map((f) => (
                     <CandidateRow
                       key={key(f)}
                       p={p}
                       f={f}
                       accept={() => accept(f)}
-                      ignore={() => setReview(review.filter((x) => x !== f))}
+                      ignore={() => {
+                        followReview(review.indexOf(f));
+                        setReview(review.filter((x) => x !== f));
+                      }}
                     />
                   ))}
                   <div className="bottom">
@@ -1823,8 +2023,8 @@ function App() {
               {modal === 'export' && (
                 <>
                   <p>
-                    Share the agreed scope, exclusions, open decisions, acceptance criteria and checklist
-                    with your client. Private proposals stay here.
+                    Share the agreed scope, exclusions, open decisions, acceptance criteria and
+                    checklist with your client. Private proposals stay here.
                   </p>
                   <button className="link" onClick={() => show('handoff')}>
                     <Eye />
@@ -1864,19 +2064,19 @@ function App() {
                   </p>
                   <h3>2. Ask the client</h3>
                   <p>
-                    Compare possible outcomes, edit your top three questions and copy them. Paste a reply
-                    to approve individual changes.
+                    Compare possible outcomes, edit your top three questions and copy them. Paste a
+                    reply to approve individual changes.
                   </p>
                   <h3>3. Deliver the brief</h3>
                   <p>
-                    Review confirmed work and exclusions. Select the pencil to propose edits. A private
-                    note never becomes a client commitment by itself.
+                    Review confirmed work and exclusions. Select the pencil to propose edits. A
+                    private note never becomes a client commitment by itself.
                   </p>
                   <h3>Privacy</h3>
                   <p>
                     Your review stays in this tab unless you save a private snapshot or download a
-                    backup. Gemini receives the original message only when you choose to send it. We do
-                    not log message bodies in this app.
+                    backup. Gemini receives the original message only when you choose to send it. We
+                    do not log message bodies in this app.
                   </p>
                   <button className="primary" onClick={close}>
                     Got it
@@ -1896,7 +2096,7 @@ function App() {
               <textarea readOnly onFocus={(e) => e.target.select()} value={copyFail} />
             </label>
           )}
-          {notice && <p role="status">{notice}</p>}
+          {notice && !feedback?.undo && <p role="status">{notice}</p>}
         </Modal>
       )}
       {!modal && copyFail && (
@@ -1910,10 +2110,16 @@ function App() {
           />
         </Modal>
       )}
-      {!modal && notice && (
+      {!modal && notice?.endsWith(' copied') && (
+        <span className="sr-only" role="status">
+          {notice}
+        </span>
+      )}
+      {!modal && notice && !notice.endsWith(' copied') && (
         <div className="toast" role="status">
           <Check />
           {notice}
+          {feedback?.undo && back.length > 0 && <button onClick={undo}>Undo</button>}
         </div>
       )}
       <section className="printing">
